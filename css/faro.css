@@ -1,0 +1,56 @@
+.faro-preview {
+  margin-block-end: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(3rem, 12%, 7rem);
+  min-height: 9rem;
+  background: #162330;
+  border-radius: 1rem;
+}
+.faro-luz {
+  width: 2rem;
+  height: 2.6rem;
+  border-radius: 55% 55% 15% 15%;
+  border-bottom: .35rem solid var(--borde);
+  background: radial-gradient(ellipse at 32% 24%, #fff9, transparent 26%), var(--lente);
+  box-shadow: 0 0 1.8rem var(--lente);
+  animation: faro-turno 800ms steps(1, end) infinite;
+}
+.faro-luz.roja { --lente: #ff5549; --borde: #ce372c; }
+.faro-luz.azul { --lente: #58aeff; --borde: #3486d4; animation-delay: -400ms; }
+@keyframes faro-turno {
+  50%, 100% { filter: brightness(.32); box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faro-luz { animation-play-state: paused; }
+}
+.faro-experimento, .faro-turnos > div {
+  padding: 1rem;
+  border-radius: .75rem;
+  background: #f0f5f8;
+  color: #23394d;
+}
+.faro-experimento { text-align: center; margin: 1rem 0; }
+.faro-experimento label { cursor: pointer; }
+.faro-experimento svg { display: block; width: min(100%, 30rem); margin: .8rem auto; }
+.faro-contacto { transform-origin: 178px 111px; transform: rotate(-25deg); }
+#faro-retorno:checked ~ svg .faro-contacto { transform: none; }
+.faro-indicador { fill: #614842; }
+#faro-retorno:checked ~ svg .faro-indicador { fill: #ff493b; }
+.faro-estado { font-weight: 650; }
+.faro-estado .cerrado, #faro-retorno:checked ~ p .abierto { display: none; }
+#faro-retorno:checked ~ p .cerrado { display: inline; }
+.faro-turnos { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+.faro-turnos > div { flex: 1 1 12rem; display: grid; gap: .45rem; }
+.faro-punto {
+  display: inline-block;
+  vertical-align: middle;
+  width: .9rem;
+  height: .9rem;
+  margin-right: .55rem;
+  border: 2px solid #718291;
+  border-radius: 50%;
+}
+.faro-punto.rojo-on { background: #eb4238; border-color: #b13029; }
+.faro-punto.azul-on { background: #2685da; border-color: #2161aa; }

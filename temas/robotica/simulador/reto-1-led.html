@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../../../css/style.css">
   <link rel="stylesheet" href="../../../css/scratch-tutorial.css">
   <link rel="stylesheet" href="../../../css/circuit-tutorial.css">
+  <link rel="stylesheet" href="../../../css/faro.css">
 </head>
 <body>
 
@@ -43,7 +44,7 @@
         <h2 class="sidebar-title">En este reto</h2>
         <ul class="toc-list">
           <li><a href="#el-reto" class="toc-link">1. El Reto</a></li>
-          <li><a href="#conceptos-clave" class="toc-link">2. Pines y Conceptos</a></li>
+          <li><a href="#conceptos-clave" class="toc-link">2. Conceptos clave</a></li>
           <li><a href="#misiones-guiadas" class="toc-link">3. Misiones Paso a Paso</a></li>
           <li><a href="#codigo-referencia" class="toc-link">4. Pistas de Bloques</a></li>
           <li><a href="#desafios-pro" class="toc-link">5. Desafíos Pro</a></li>
@@ -62,9 +63,6 @@
             <span class="card-badge-top badge-scratch">Nivel inicial</span>
           </div>
           <h1 class="tutorial-title">Reto 1: Faro Intermitente (LED)</h1>
-          <p class="tutorial-lead">
-            En electrónica, el equivalente a tu primer «¡Hola, mundo!» es encender una luz. Conectarás un LED a la placa microcontroladora, cerrarás el circuito con tierra y lo programarás para crear una baliza intermitente de dos colores.
-          </p>
         </header>
 
         <section id="el-reto">
@@ -73,105 +71,54 @@
             <p class="section-desc">Montar un circuito con dos LEDs de distinto color que parpadeen alternándose automáticamente al pulsar Ejecutar.</p>
           </div>
 
-          <div class="lab-launch-card">
-            <div class="lab-launch-info">
-              <p class="lab-launch-title">Piezas que vas a utilizar en el simulador</p>
-              <p class="lab-launch-desc">Empieza con un lienzo limpio. Si hay algún ejemplo cargado, elimina sus componentes o haz tus conexiones desde cero.</p>
-              <ul class="component-pills" role="list">
-                <li class="component-pill">🎛️ Placa ESP32-C3 o RP2040-Zero</li>
-                <li class="component-pill">💡 2 componentes LED</li>
-              </ul>
-            </div>
-            <div class="lab-launch-actions">
-              <a href="../../../lab/index.html" target="_blank" rel="noopener" class="btn btn-primary">🔌 Abrir Simulador ↗</a>
-            </div>
-          </div>
-
-          <div class="callout callout-info">
-            <span class="callout-icon" aria-hidden="true">💡</span>
-            <div class="callout-content">
-              <p><strong>Dos modos en Circuit Lab:</strong> mientras la simulación está detenida (<code>■ Detener</code>) puedes añadir componentes, moverlos, cambiarles el color y tirar cables. Al pulsar <code>▶ Ejecutar</code> el circuito queda fijo y cobran vida tus bloques.</p>
-            </div>
+          <div class="faro-preview" role="img" aria-label="Dos luces se turnan cada cuatro décimas de segundo. Cuando se enciende la roja, se apaga la azul, y al revés.">
+            <span class="faro-luz roja"></span><span class="faro-luz azul"></span>
           </div>
         </section>
 
         <section id="conceptos-clave">
           <div class="section-header">
-            <h2 class="section-title">🧠 2. Pines y Conceptos Clave</h2>
-            <p class="section-desc">Para que la corriente eléctrica circule por un componente siempre necesita un camino de ida y un camino de vuelta a la placa.</p>
+            <h2 class="section-title">🧠 2. Conceptos clave</h2>
+            <p class="section-desc">Para encender un LED, la corriente necesita un camino de ida y vuelta a la placa.</p>
           </div>
 
           <div class="step-card">
-            <div class="step-card-header">
-              <span class="step-number">A</span>
-              <h3 class="step-title">Señal digital (GPIO) y Tierra (GND)</h3>
+            <h3 class="step-title">¿Qué necesita un LED para encenderse?</h3>
+            <p class="step-explanation">Un LED es una pequeña luz que se enciende cuando pasa corriente eléctrica por ella. Sigue el camino en el dibujo. La corriente sale de la placa por el punto <strong>1</strong>, entra en el LED por <strong>SIG</strong> y vuelve a la placa por el cable de abajo.</p>
+            <div class="faro-experimento">
+              <input id="faro-retorno" type="checkbox" checked>
+              <label for="faro-retorno">Cable de vuelta conectado</label>
+              <svg viewBox="0 0 400 148" role="img" aria-label="La placa alimenta el LED por el cable superior. El cable inferior une los dos puntos GND para cerrar el circuito.">
+                <g fill="#edf2f7" stroke="#9caebe">
+                  <rect x="12" y="12" width="100" height="124" rx="12"/>
+                  <rect x="288" y="12" width="100" height="124" rx="12"/>
+                </g>
+                <g fill="none" stroke-width="4">
+                  <path d="M112 70 H288 M192 64 l9 6 -9 6" stroke="#ae4b22"/>
+                  <path d="M112 111 H178 M218 111 H288 M242 105 l-9 6 9 6" stroke="#41556b"/>
+                  <path class="faro-contacto" d="M178 111 H218" stroke="#41556b"/>
+                </g>
+                <g fill="#223446" font-size="16" text-anchor="middle">
+                  <text x="62" y="42" font-weight="bold">Placa</text>
+                  <text x="324" y="42" font-weight="bold">LED</text>
+                  <text x="91" y="76">1</text><text x="316" y="76">SIG</text>
+                  <text x="83" y="117">GND</text><text x="316" y="117">GND</text>
+                </g>
+                <circle class="faro-indicador" cx="361" cy="36" r="10"/>
+              </svg>
+              <p class="faro-estado" aria-live="polite"><span class="cerrado">Circuito cerrado · LED encendido</span><span class="abierto">Circuito abierto · LED apagado</span></p>
             </div>
-            <p class="step-explanation">
-              Cada LED tiene dos patillas: <code>SIG</code> (señal) recibe la orden de encenderse o apagarse desde un pin numerado de la placa (<code>GPIO</code>, del <code>0</code> al <code>10</code>), y <code>GND</code> (<em>Ground</em> o tierra, 0 V) cierra el circuito. Si falta cualquiera de los dos cables, el LED nunca brillará aunque el código esté bien.
-            </p>
-            <figure class="concept-figure">
-              <div tabindex="0" role="region" aria-labelledby="tabla-pines-led" class="table-wrapper">
-                <table class="concept-table">
-                  <caption id="tabla-pines-led">Tabla de cableado para dos LEDs</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Componente</th>
-                      <th scope="col">Pin del LED</th>
-                      <th scope="col">Pin en la placa</th>
-                      <th scope="col">Función</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">LED Rojo</th>
-                      <td><code>SIG</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 1</span> (pin <code>1</code>)</td>
-                      <td>Orden digital de encendido / apagado</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">LED Rojo</th>
-                      <td><code>GND</code></td>
-                      <td><span class="pin-badge pin-gnd">GND</span></td>
-                      <td>Retorno común a tierra (0 V)</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">LED Azul</th>
-                      <td><code>SIG</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 2</span> (pin <code>2</code>)</td>
-                      <td>Segunda señal independiente</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">LED Azul</th>
-                      <td><code>GND</code></td>
-                      <td><span class="pin-badge pin-gnd">GND</span></td>
-                      <td>Retorno común a tierra (0 V)</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </figure>
-            <p class="step-explanation">
-              Puedes elegir cualquier otro <code>GPIO</code> libre (por ejemplo el <code>4</code> o el <code>5</code>): en Circuit Lab los bloques identifican el componente por su <strong>nombre</strong>, siempre que esté bien conectado a un pin <code>GPIO</code> válido y a <code>GND</code>.
-            </p>
+            <p class="step-explanation">Prueba a quitar y poner el cable de vuelta. Cada punto de conexión se llama <strong>pin</strong>. El pin numerado de la placa (<strong>GPIO</strong>) controla la luz. <strong>GND</strong> es el punto de retorno.</p>
           </div>
 
           <div class="step-card">
-            <div class="step-card-header">
-              <span class="step-number">B</span>
-              <h3 class="step-title">Sin pausa no hay parpadeo</h3>
+            <h3 class="step-title">¿Cómo se turnan las dos luces?</h3>
+            <p class="step-explanation">Cada luz necesita su propio pin de control. El pin <strong>1</strong> controla la roja y el <strong>2</strong> la azul. Las dos pueden volver al mismo <strong>GND</strong> de la placa.</p>
+            <div class="faro-turnos">
+              <div><strong>Primer turno</strong><span><i class="faro-punto rojo-on"></i>Roja encendida</span><span><i class="faro-punto"></i>Azul apagada</span><small>Espera 400 ms</small></div>
+              <div><strong>Segundo turno</strong><span><i class="faro-punto"></i>Roja apagada</span><span><i class="faro-punto azul-on"></i>Azul encendida</span><small>Espera 400 ms</small></div>
             </div>
-            <p class="step-explanation">
-              El microcontrolador ejecuta miles de órdenes por segundo. Si pones <strong>encender</strong> y justo debajo <strong>apagar</strong> dentro de <code>para siempre</code> sin esperas intermedias, el cambio ocurre tan rápido que tus ojos no distinguen el parpadeo. Necesitas <strong>dos</strong> bloques <code>esperar ... ms</code> (1000 ms = 1 segundo): uno tras encender y otro tras apagar.
-            </p>
-            <figure class="concept-figure">
-              <figcaption>Ciclo completo de un parpadeo visible</figcaption>
-              <ol class="concept-flow" role="list">
-                <li><strong>Encender LED</strong>La placa envía corriente por el GPIO.</li>
-                <li><strong>Esperar 500 ms</strong>Mantiene la luz medio segundo.</li>
-                <li><strong>Apagar LED</strong>Corta la señal del GPIO.</li>
-                <li><strong>Esperar 500 ms</strong>Mantiene la oscuridad antes de repetir.</li>
-              </ol>
-            </figure>
+            <p class="step-explanation">Después del segundo turno, vuelve al primero. La espera mantiene cada luz encendida el tiempo suficiente para verla. <strong>400 ms</strong> son cuatro décimas de segundo.</p>
           </div>
         </section>
 
