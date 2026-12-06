@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tema 1: Simulador Circuit Lab (ESP32 y RP2040) | PIAR</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../../../css/circuit-tutorial.css">
+</head>
+<body>
+
+  <!-- Cabecera -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="../../../index.html" class="brand-logo">
+        <span class="brand-badge">PIAR</span>
+        <span>Portal de Aprendizaje</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="../../../index.html" class="nav-link">Inicio</a>
+        <a href="../../programacion/index.html" class="nav-link">Programación</a>
+        <a href="../index.html" class="nav-link active">Robótica <span class="nav-link-badge">Simulador</span></a>
+        <a href="../../ia/index.html" class="nav-link">Inteligencia Artificial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- Migas de pan -->
+    <nav class="breadcrumb" aria-label="Migas de pan">
+      <a href="../../../index.html">Inicio</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="../index.html">Robótica</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Tema 1: Simulador Circuit Lab</span>
+    </nav>
+
+    <!-- Banner del Tema -->
+    <div class="hero-banner">
+      <div class="hero-content">
+        <div class="hero-tag">Bloque II · Robótica · Tema 1</div>
+        <h1 class="hero-title">Electrónica y Programación en Circuit Lab</h1>
+        <p class="hero-subtitle">
+          Aprende a cablear componentes reales sobre placas <strong>ESP32-C3</strong> y <strong>RP2040-Zero</strong> sin quemar nada. Cada reto añade un único componente o idea nueva hasta que domines todo lo necesario para programar <strong>Grand Piano</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="reto-1-led.html" class="btn btn-primary">
+            🚀 Empezar Reto 1: Faro LED
+          </a>
+          <a href="#retos" class="btn btn-secondary">
+            Ver los 7 retos ↓
+          </a>
+          <a href="../../../lab/index.html" target="_blank" rel="noopener" class="btn btn-secondary">
+            🔌 Abrir Circuit Lab ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Consejos rápidos de uso del simulador -->
+    <div class="callout callout-info">
+      <span class="callout-icon" aria-hidden="true">💡</span>
+      <div class="callout-content">
+        <p><strong>Cómo trabajar en Circuit Lab:</strong> abre el <a href="../../../lab/index.html" target="_blank" rel="noopener">simulador en otra pestaña</a>. Elige arriba tu placa (<code>ESP32-C3</code> o <code>RP2040-Zero</code>: los pines <code>0</code> al <code>10</code>, <code>5V</code>, <code>3V3</code> y <code>GND</code> valen en ambas). Con la simulación detenida (<code>■ Detener</code>), haz clic en un pin y luego en otro para tirar un cable. Pulsa <code>▶ Ejecutar</code> para probar tu código.</p>
+      </div>
+    </div>
+
+    <!-- Ruta progresiva -->
+    <section aria-labelledby="ruta-titulo">
+      <div class="section-header">
+        <h2 class="section-title" id="ruta-titulo">🗺️ Tu Ruta hacia Grand Piano</h2>
+        <p class="section-desc">Avanza en orden: lo que construyes en un reto reaparece como pieza en los siguientes.</p>
+      </div>
+
+      <ol class="roadmap-strip" role="list">
+        <li class="roadmap-step">
+          <strong>Reto 1</strong>
+          <span>💡 LED</span>
+          <small>Señal y tierra</small>
+        </li>
+        <li class="roadmap-step">
+          <strong>Reto 2</strong>
+          <span>🔘 Botón</span>
+          <small>Teclas y Bus GND</small>
+        </li>
+        <li class="roadmap-step">
+          <strong>Reto 3</strong>
+          <span>🔊 Buzzer</span>
+          <small>5V y notas A S D F</small>
+        </li>
+        <li class="roadmap-step">
+          <strong>Reto 4</strong>
+          <span>📟 Pantalla</span>
+          <small>Puntos y reloj</small>
+        </li>
+        <li class="roadmap-step">
+          <strong>Reto 5</strong>
+          <span>🌈 Tira LED</span>
+          <small>Posición y azar</small>
+        </li>
+        <li class="roadmap-step">
+          <strong>Reto 6</strong>
+          <span>⛓️ Cascada</span>
+          <small>3 tiras en serie</small>
+        </li>
+        <li class="roadmap-step roadmap-step-final">
+          <strong>Reto 7 · Final</strong>
+          <span>🎹 Grand Piano</span>
+          <small>Juego completo</small>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Galería de Retos del Tema -->
+    <section id="retos">
+      <div class="section-header">
+        <h2 class="section-title">📂 Retos Guiados del Simulador</h2>
+        <p class="section-desc">Empieza con un solo LED y ve sumando componentes hasta montar la máquina recreativa completa.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Reto 1 -->
+        <div class="card" style="border: 2px solid rgba(6, 182, 212, 0.45);">
+          <span class="card-badge-top badge-robotics">Reto 1</span>
+          <div class="card-icon robotics" aria-hidden="true">💡</div>
+          <h3 class="card-title">Reto 1: Faro Intermitente</h3>
+          <p class="card-text">
+            Conecta tu primer LED a la placa, cierra el circuito con tierra y prográmalo para que parpadee solo y se alterne con un segundo LED de otro color.
+          </p>
+          <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
+            <li class="component-pill">LED</li>
+            <li class="component-pill">Pines GPIO y GND</li>
+          </ul>
+          <a href="reto-1-led.html" class="btn btn-primary" style="width: 100%; text-align: center;">
+            Abrir Reto 1 →
+          </a>
+        </div>
+
+        <!-- Reto 2 -->
+        <div class="card">
+          <span class="card-badge-top badge-robotics">Reto 2</span>
+          <div class="card-icon robotics" aria-hidden="true">🔘</div>
+          <h3 class="card-title">Reto 2: Pulsador e Interruptor</h3>
+          <p class="card-text">
+            Añade un botón asociado a una tecla de tu teclado, comparte tierra ordenadamente con un Bus eléctrico y controla un LED al pulsar, soltar o alternar.
+          </p>
+          <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
+            <li class="component-pill">Botón</li>
+            <li class="component-pill">LED</li>
+            <li class="component-pill">Bus eléctrico</li>
+          </ul>
+          <a href="reto-2-boton.html" class="btn btn-primary" style="width: 100%; text-align: center;">
+            Abrir Reto 2 →
+          </a>
+        </div>
+
+        <!-- Reto 3 -->
+        <div class="card">
+          <span class="card-badge-top badge-robotics">Reto 3</span>
+          <div class="card-icon robotics" aria-hidden="true">🔊</div>
+          <h3 class="card-title">Reto 3: Mini Teclado Musical</h3>
+          <p class="card-text">
+            Alimenta un buzzer con <code>5V</code> y conecta cuatro botones en las teclas <code>A</code>, <code>S</code>, <code>D</code> y <code>F</code> para tocar las notas Do, Re, Mi y Fa.
+          </p>
+          <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
+            <li class="component-pill">Buzzer</li>
+            <li class="component-pill">4 Botones (A S D F)</li>
+            <li class="component-pill">Bus GND</li>
+          </ul>
+          <a href="reto-3-buzzer.html" class="btn btn-primary" style="width: 100%; text-align: center;">
+            Abrir Reto 3 →
+          </a>
+        </div>
+
+        <!-- Reto 4 -->
+        <div class="card">
+          <span class="card-badge-top badge-robotics">Reto 4</span>
+          <div class="card-icon robotics" aria-hidden="true">📟</div>
+          <h3 class="card-title">Reto 4: Marcador Contrarreloj</h3>
+          <p class="card-text">
+            Conecta una pantalla OLED por I²C (<code>SDA</code> y <code>SCL</code>) y programa un contador de pulsaciones con cuenta atrás usando variables y el reloj de 1000 ms.
+          </p>
+          <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
+            <li class="component-pill">Pantalla OLED</li>
+            <li class="component-pill">Botón</li>
+            <li class="component-pill">Variables</li>
+          </ul>
+          <a href="reto-4-pantalla.html" class="btn btn-primary" style="width: 100%; text-align: center;">
+            Abrir Reto 4 →
+          </a>
+        </div>
+
+        <!-- Reto 5 -->
+        <div class="card">
+          <span class="card-badge-top badge-robotics">Reto 5</span>
+          <div class="card-icon robotics" aria-hidden="true">🌈</div>
+          <h3 class="card-title">Reto 5: Caza la Luz en la Tira LED</h3>
+          <p class="card-text">
+            Ilumina un LED al azar entre las posiciones 1 y 4 de una tira LED y usa los cuatro botones para comprobar si has acertado qué posición brilla.
+          </p>
+          <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
+            <li class="component-pill">1 Tira LED</li>
+            <li class="component-pill">4 Botones</li>
+            <li class="component-pill">Condicional si/si no</li>
+          </ul>
+          <a href="reto-5-tira-led.html" class="btn btn-primary" style="width: 100%; text-align: center;">
+            Abrir Reto 5 →
+          </a>
+        </div>
+
+        <!-- Reto 6 -->
+        <div class="card">
+          <span class="card-badge-top badge-robotics">Reto 6</span>
+          <div class="card-icon robotics" aria-hidden="true">⛓️</div>
+          <h3 class="card-title">Reto 6: Cascada de 3 Tiras LED</h3>
+          <p class="card-text">
+            Encadena tres tiras LED en serie (<code>DOUT → DIN</code>) usando un único pin de datos de la placa y haz que las luces bajen escalón a escalón sin perderse.
+          </p>
+          <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
+            <li class="component-pill">3 Tiras LED en serie</li>
+            <li class="component-pill">Botón</li>
+          </ul>
+          <a href="reto-6-cascada-led.html" class="btn btn-primary" style="width: 100%; text-align: center;">
+            Abrir Reto 6 →
+          </a>
+        </div>
+
+        <!-- Reto 7: Proyecto Final -->
+        <div class="card" style="border: 2px solid #0284c7; grid-column: 1 / -1;">
+          <span class="card-badge-top badge-prog">Reto Final</span>
+          <div class="card-icon prog" aria-hidden="true">🎹</div>
+          <h3 class="card-title">Reto 7: Grand Piano (Proyecto Integrador)</h3>
+          <p class="card-text">
+            Une todo lo que ya sabes: las 3 tiras LED en cascada, las 4 teclas <code>A S D F</code>, las notas del buzzer y el marcador contrarreloj en la pantalla OLED para programar por ti mismo el juego arcade <strong>Grand Piano</strong>.
+          </p>
+          <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
+            <li class="component-pill">3 Tiras LED</li>
+            <li class="component-pill">4 Botones (A S D F)</li>
+            <li class="component-pill">Pantalla OLED</li>
+            <li class="component-pill">Buzzer</li>
+            <li class="component-pill">Bus GND</li>
+          </ul>
+          <div>
+            <a href="reto-7-grand-piano.html" class="btn btn-primary">
+              Ir al Reto Final: Grand Piano →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>PIAR - Aula Digital</h3>
+        <p>Portal educativo de Programación, Inteligencia Artificial y Robótica.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Temario</h4>
+        <ul class="footer-links">
+          <li><a href="../../programacion/index.html">Programación</a></li>
+          <li><a href="../index.html">Robótica</a></li>
+          <li><a href="../../ia/index.html">Inteligencia Artificial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Recursos</h4>
+        <ul class="footer-links">
+          <li><a href="../../../lab/index.html" target="_blank" rel="noopener">Abrir Circuit Lab</a></li>
+          <li><a href="../../../index.html">Inicio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>PIAR &copy; 2026 - Departamento de Tecnología e Informática</span>
+      <span>Aprender Creando</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/main.js"></script>
+</body>
+</html>

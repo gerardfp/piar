@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto 7: Grand Piano (Proyecto Final) | PIAR</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../../../css/scratch-tutorial.css">
+  <link rel="stylesheet" href="../../../css/circuit-tutorial.css">
+</head>
+<body>
+
+  <!-- Cabecera y Navegación -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="../../../index.html" class="brand-logo">
+        <span class="brand-badge">PIAR</span>
+        <span>Portal de Aprendizaje</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="../../../index.html" class="nav-link">Inicio</a>
+        <a href="../../programacion/index.html" class="nav-link">Programación</a>
+        <a href="../index.html" class="nav-link active">Robótica <span class="nav-link-badge">Simulador</span></a>
+        <a href="../../ia/index.html" class="nav-link">Inteligencia Artificial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- Migas de pan -->
+    <nav class="breadcrumb" aria-label="Migas de pan">
+      <a href="../../../index.html">Inicio</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="../index.html">Robótica</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="index.html">Simulador</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Reto 7: Grand Piano</span>
+    </nav>
+
+    <div class="tutorial-layout">
+      <aside class="tutorial-sidebar">
+        <h2 class="sidebar-title">En este proyecto</h2>
+        <ul class="toc-list">
+          <li><a href="#el-reto" class="toc-link">1. El Juego</a></li>
+          <li><a href="#conceptos-clave" class="toc-link">2. Arquitectura y Pines</a></li>
+          <li><a href="#misiones-guiadas" class="toc-link">3. Misiones Paso a Paso</a></li>
+          <li><a href="#codigo-referencia" class="toc-link">4. Pistas Estructurales</a></li>
+          <li><a href="#desafios-pro" class="toc-link">5. Desafíos Pro</a></li>
+          <li><a href="#autoevaluacion" class="toc-link">6. Test de Comprensión</a></li>
+        </ul>
+        <div class="circuit-sidebar-cta">
+          <a href="../../../lab/index.html" target="_blank" rel="noopener" class="btn btn-scratch">🔌 Abrir Circuit Lab ↗</a>
+          <p class="circuit-sidebar-note">Compatible con ESP32-C3 y RP2040-Zero</p>
+        </div>
+      </aside>
+
+      <article class="tutorial-content scratch-tutorial circuit-tutorial">
+        <header class="tutorial-header">
+          <div class="tutorial-badge-row">
+            <span class="card-badge-top badge-prog">Tema 1 · Reto Final (7 de 7)</span>
+            <span class="card-badge-top badge-robotics">Proyecto Integrador</span>
+          </div>
+          <h1 class="tutorial-title">Reto 7: Grand Piano</h1>
+          <p class="tutorial-lead">
+            Ha llegado el momento de unir todas las piezas de los retos anteriores en una verdadera máquina recreativa electrónica. Construirás desde cero el circuito y los bloques de <strong>Grand Piano</strong>: tres filas de luces que caen hacia cuatro teclas musicales contrarreloj.
+          </p>
+        </header>
+
+        <section id="el-reto">
+          <div class="section-header">
+            <h2 class="section-title">🎹 1. Reglas del Juego</h2>
+            <p class="section-desc">Tienes 15 segundos para tocar tantas notas de la fila inferior como seas capaz sin equivocarte de tecla.</p>
+          </div>
+
+          <div class="callout callout-info">
+            <span class="callout-icon" aria-hidden="true">💡</span>
+            <div class="callout-content">
+              <p><strong>Cómo funciona una partida de Grand Piano:</strong></p>
+              <ol class="mission-steps" style="margin-top: 0.45rem;">
+                <li>Al arrancar, aparece un LED encendido al azar en <code>Fila 1</code>, otro en <code>Fila 2</code> y otro en <code>Fila 3</code> (la fila inferior, justo encima de los botones).</li>
+                <li>Debes pulsar la tecla (<code>A</code>, <code>S</code>, <code>D</code> o <code>F</code>) que coincide con el LED encendido de <strong><code>Fila 3</code></strong>: sumas <code>1</code> punto, suena su nota (<code>Do</code>, <code>Re</code>, <code>Mi</code> o <code>Fa</code>) y toda la cascada baja un escalón.</li>
+                <li>Si pulsas una columna apagada en <code>Fila 3</code>, suena un error (<code>Do grave</code>) y sufres una penalización de espera de <code>800 ms</code> sin avanzar las luces.</li>
+                <li>Cuando el reloj de <code>15</code> segundos llega a <code>0</code>, la pantalla muestra <code>¡Fin!</code>, se apagan las tres tiras y las teclas dejan de puntuar.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="lab-launch-card">
+            <div class="lab-launch-info">
+              <p class="lab-launch-title">Tu reto: constrúyelo en un lienzo limpio</p>
+              <p class="lab-launch-desc">Puedes probar cómo se siente una partida real en el menú del simulador si tienes curiosidad, pero para superar el reto vacía el circuito y el código y móntalo paso a paso con tus propias manos.</p>
+              <ul class="component-pills" role="list">
+                <li class="component-pill">🌈 3 Tiras LED (Fila 1, 2 y 3)</li>
+                <li class="component-pill">🔘 4 Botones (A, S, D, F)</li>
+                <li class="component-pill">📟 Pantalla Marcador</li>
+                <li class="component-pill">🔊 Buzzer Sonido</li>
+                <li class="component-pill">➖ Bus GND</li>
+              </ul>
+            </div>
+            <div class="lab-launch-actions">
+              <a href="../../../lab/index.html" target="_blank" rel="noopener" class="btn btn-primary">🔌 Abrir Simulador ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="conceptos-clave">
+          <div class="section-header">
+            <h2 class="section-title">🧠 2. Arquitectura y Mapa de Pines</h2>
+            <p class="section-desc">Nada en este proyecto es desconocido: ya has construido cada subsistema por separado.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">A</span>
+              <h3 class="step-title">Disposición visual de filas y columnas</h3>
+            </div>
+            <p class="step-explanation">
+              Observa cómo encajan las tres tiras y los cuatro botones. Las notas nacen en <code>Fila 1</code>, pasan por <code>Fila 2</code> y solo se tocan cuando aterrizan en <strong><code>Fila 3</code></strong>:
+            </p>
+            <figure class="concept-figure">
+              <figcaption>Vista frontal de la cascada y las cuatro columnas</figcaption>
+              <svg class="concept-diagram" viewBox="0 0 460 215" role="img" aria-labelledby="piano-esquema-titulo">
+                <title id="piano-esquema-titulo">Esquema de Grand Piano: Fila 1 arriba, Fila 2 al centro, Fila 3 abajo y botones A, S, D y F alineados con las posiciones 1 a 4</title>
+                <g font-family="system-ui, sans-serif">
+                  <!-- Etiquetas de filas -->
+                  <text x="12" y="42" fill="#17466b" font-size="13" font-weight="700">Fila 1 (entra)</text>
+                  <text x="12" y="92" fill="#17466b" font-size="13" font-weight="700">Fila 2 (baja)</text>
+                  <text x="12" y="142" fill="#0f766e" font-size="13" font-weight="800">Fila 3 (¡PULSA!)</text>
+
+                  <!-- Tiras -->
+                  <rect x="122" y="20" width="290" height="34" rx="5" fill="#232c33"/>
+                  <rect x="122" y="70" width="290" height="34" rx="5" fill="#232c33"/>
+                  <rect x="122" y="120" width="290" height="34" rx="5" fill="#232c33" stroke="#0d9488" stroke-width="2.5"/>
+
+                  <!-- Fila 1 LEDs (pos 3 encendida) -->
+                  <rect x="142" y="29" width="42" height="16" rx="3" fill="#64748b"/>
+                  <rect x="211" y="29" width="42" height="16" rx="3" fill="#64748b"/>
+                  <rect x="280" y="29" width="42" height="16" rx="3" fill="#ffb52e"/>
+                  <rect x="349" y="29" width="42" height="16" rx="3" fill="#64748b"/>
+
+                  <!-- Fila 2 LEDs (pos 1 encendida) -->
+                  <rect x="142" y="79" width="42" height="16" rx="3" fill="#ffb52e"/>
+                  <rect x="211" y="79" width="42" height="16" rx="3" fill="#64748b"/>
+                  <rect x="280" y="79" width="42" height="16" rx="3" fill="#64748b"/>
+                  <rect x="349" y="79" width="42" height="16" rx="3" fill="#64748b"/>
+
+                  <!-- Fila 3 LEDs (pos 2 encendida -> pulsar S) -->
+                  <rect x="142" y="129" width="42" height="16" rx="3" fill="#64748b"/>
+                  <rect x="211" y="129" width="42" height="16" rx="3" fill="#ffb52e"/>
+                  <rect x="280" y="129" width="42" height="16" rx="3" fill="#64748b"/>
+                  <rect x="349" y="129" width="42" height="16" rx="3" fill="#64748b"/>
+
+                  <!-- Botones inferiores -->
+                  <rect x="137" y="168" width="52" height="36" rx="7" fill="#334155"/>
+                  <rect x="206" y="168" width="52" height="36" rx="7" fill="#de4855"/>
+                  <rect x="275" y="168" width="52" height="36" rx="7" fill="#334155"/>
+                  <rect x="344" y="168" width="52" height="36" rx="7" fill="#334155"/>
+
+                  <g fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">
+                    <text x="163" y="185">A · Do</text>
+                    <text x="232" y="185">S · Re</text>
+                    <text x="301" y="185">D · Mi</text>
+                    <text x="370" y="185">F · Fa</text>
+                  </g>
+                  <g fill="#cbd5e1" font-size="10" text-anchor="middle">
+                    <text x="163" y="198">pos 1</text>
+                    <text x="232" y="198">pos 2</text>
+                    <text x="301" y="198">pos 3</text>
+                    <text x="370" y="198">pos 4</text>
+                  </g>
+                </g>
+              </svg>
+            </figure>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">B</span>
+              <h3 class="step-title">Tabla completa de cableado</h3>
+            </div>
+            <p class="step-explanation">
+              Todos estos pines existen tanto en <strong>ESP32-C3</strong> como en <strong>RP2040-Zero</strong>. Puedes llevar las tierras al <code>GND</code> de la placa o repartirlas ordenadamente usando los agujeros libres del <code>Bus GND</code>.
+            </p>
+            <figure class="concept-figure">
+              <div tabindex="0" role="region" aria-labelledby="tabla-pines-grand-piano" class="table-wrapper">
+                <table class="concept-table">
+                  <caption id="tabla-pines-grand-piano">Conexiones recomendadas para Grand Piano</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Componente</th>
+                      <th scope="col">Pines</th>
+                      <th scope="col">Destino</th>
+                      <th scope="col">Visto en…</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Bus GND (6 pines)</th>
+                      <td>Agujero 1</td>
+                      <td><span class="pin-badge pin-gnd">GND</span> de la placa</td>
+                      <td><a href="reto-2-boton.html">Reto 2</a></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Sonido (Buzzer)</th>
+                      <td><code>SIG</code> · <code>VCC</code> · <code>GND</code></td>
+                      <td><span class="pin-badge pin-gpio">GPIO 2</span> · <span class="pin-badge pin-5v">5V</span> · <span class="pin-badge pin-gnd">GND</span></td>
+                      <td><a href="reto-3-buzzer.html">Reto 3</a></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Marcador (Pantalla)</th>
+                      <td><code>SDA</code> · <code>SCL</code> · <code>VCC</code> · <code>GND</code></td>
+                      <td><span class="pin-badge pin-gpio">GPIO 3</span> · <span class="pin-badge pin-gpio">GPIO 9</span> · <span class="pin-badge pin-3v">3V / 3V3</span> · <span class="pin-badge pin-gnd">GND</span></td>
+                      <td><a href="reto-4-pantalla.html">Reto 4</a></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Fila 1 (arriba)</th>
+                      <td><code>DIN</code> · <code>VCC</code> · <code>GND</code></td>
+                      <td><span class="pin-badge pin-gpio">GPIO 4</span> · <span class="pin-badge pin-5v">5V</span> · <span class="pin-badge pin-gnd">GND</span></td>
+                      <td><a href="reto-5-tira-led.html">Reto 5</a></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Fila 2 y Fila 3</th>
+                      <td><code>DIN</code> · <code>VCC</code> · <code>GND</code> (izq.)</td>
+                      <td>En cascada desde <span class="pin-badge pin-cascade">DOUT · VCC · GND</span> (der.) de la fila anterior</td>
+                      <td><a href="reto-6-cascada-led.html">Reto 6</a></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Botones A, S, D, F</th>
+                      <td><code>SIG</code> · <code>GND</code></td>
+                      <td><span class="pin-badge pin-gpio">GPIO 5, 6, 7, 8</span> · <span class="pin-badge pin-bus">Bus GND (agujeros 2 a 5)</span></td>
+                      <td><a href="reto-3-buzzer.html">Reto 3</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        <section id="misiones-guiadas">
+          <div class="section-header">
+            <h2 class="section-title">🛠️ 3. Misiones Paso a Paso</h2>
+            <p class="section-desc">Avanza misión por misión y haz cada comprobación antes de continuar.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">1</span>
+              <h3 class="step-title">Monta y verifica todo el circuito</h3>
+            </div>
+            <ol class="step-explanation mission-steps">
+              <li>Coloca las tres tiras de 4 LEDs en vertical y llámalas <code>Fila 1</code> (arriba), <code>Fila 2</code> (centro) y <code>Fila 3</code> (abajo). Conéctalas en cascada.</li>
+              <li>Debajo de <code>Fila 3</code>, alinea los cuatro botones llamados <code>A</code>, <code>S</code>, <code>D</code> y <code>F</code>, asigna a cada uno su tecla del teclado y conéctalos a los pines <code>5</code>, <code>6</code>, <code>7</code> y <code>8</code> y al <code>Bus GND</code>.</li>
+              <li>A la derecha, añade la pantalla <code>Marcador</code> y el buzzer <code>Sonido</code> y completa sus conexiones según la tabla.</li>
+            </ol>
+            <p class="mission-check"><strong>Comprueba.</strong> Revisa que ningún componente tenga algún pin sin cablear: recuerda que si falta un solo pin (como <code>SCL</code> o <code>VCC</code>), ese módulo no responderá al ejecutar.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">2</span>
+              <h3 class="step-title">Programa el arranque de la partida («al iniciar»)</h3>
+            </div>
+            <ol class="step-explanation mission-steps">
+              <li>Crea las variables <code>puntos</code> y <code>tiempo</code>.</li>
+              <li>Debajo de <code>al iniciar</code>, fija <code>puntos</code> a <code>0</code> y <code>tiempo</code> a <code>15</code>.</li>
+              <li>Enciende un único LED al azar (<code>azar entre 1 y 4</code>) en <code>Fila 1</code>, otro en <code>Fila 2</code> y otro en <code>Fila 3</code>.</li>
+              <li>Limpia <code>Marcador</code> y escribe en la línea <code>1</code> <code>Tiempo: 15</code> (usando <code>unir "Tiempo: "</code> y <code>tiempo</code>) y en la línea <code>2</code> <code>Puntos: 0</code> (usando <code>unir "Puntos: "</code> y <code>puntos</code>).</li>
+            </ol>
+            <p class="mission-check"><strong>Comprueba.</strong> Pulsa <code>▶ Ejecutar</code>: la pantalla debe mostrar <code>Tiempo: 15</code> y <code>Puntos: 0</code>, y cada una de las 3 filas debe tener un LED encendido.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">3</span>
+              <h3 class="step-title">Programa la tecla A y duplícala para S, D y F</h3>
+            </div>
+            <ol class="step-explanation mission-steps">
+              <li>Crea el evento <code>al pulsar A</code> y envuelve todo su interior en un <code>si tiempo &gt; 0</code> (consulta el <a href="#pista-estructura-tecla">esqueleto de decisión</a>).</li>
+              <li>Dentro, pon un <code>si ... entonces / si no</code> que pregunte si está encendido el LED de <strong><code>Fila 3</code> en posición <code>1</code></strong>.</li>
+              <li>En la rama de <strong>acierto</strong>: suma <code>1</code> a <code>puntos</code>, actualiza la línea <code>2</code> de <code>Marcador</code>, haz bajar un paso la cascada (recuerda el orden del Reto 6: <code>Fila 3 ← Fila 2</code>, <code>Fila 2 ← Fila 1</code>, <code>Fila 1 ← azar 1..4</code>) y toca la nota <code>Do</code> durante <code>90</code> ms.</li>
+              <li>En la rama de <strong>fallo</strong> (<code>si no</code>): toca <code>Do grave</code> durante <code>200</code> ms y añade <code>esperar 800 ms</code>.</li>
+              <li>Cuando <code>A</code> funcione sin fallos, duplica el grupo tres veces y adáptalo a <code>S</code> (pos <code>2</code>, nota <code>Re</code>), <code>D</code> (pos <code>3</code>, nota <code>Mi</code>) y <code>F</code> (pos <code>4</code>, nota <code>Fa</code>).</li>
+            </ol>
+            <p class="mission-check"><strong>Comprueba.</strong> Juega usando <code>A S D F</code>: acertar la luz de abajo suma puntos, toca su nota y baja las filas; equivocarse suena grave y no mueve la cascada.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">4</span>
+              <h3 class="step-title">Añade la cuenta atrás y el apagado final</h3>
+            </div>
+            <ol class="step-explanation mission-steps">
+              <li>Saca el evento <code>cada 1000 ms</code>. Igual que hiciste en el Reto 4, comprueba <code>si tiempo &gt; 0</code> y réstale <code>1</code> a <code>tiempo</code>.</li>
+              <li>A continuación, con un <code>si tiempo &gt; 0 ... si no</code>: mientras quede tiempo actualiza la línea <code>1</code> de <code>Marcador</code>; en el <code>si no</code> (cuando acaba de llegar a 0) escribe <code>¡Fin!</code> en la línea <code>1</code> y apaga las tres tiras con <code>apagar toda la tira</code> en <code>Fila 1</code>, <code>Fila 2</code> y <code>Fila 3</code>.</li>
+            </ol>
+            <p class="mission-check"><strong>Comprueba.</strong> Juega una partida entera de 15 segundos: al terminar el tiempo desaparecen todas las luces, queda tu puntuación final en la línea 2 y pulsar teclas ya no hace nada.</p>
+          </div>
+        </section>
+
+        <section id="codigo-referencia">
+          <div class="section-header">
+            <h2 class="section-title">🔍 4. Pistas Estructurales</h2>
+            <p class="section-desc">Estas dos pistas te recuerdan cómo anidar las decisiones sin darte el programa hecho.</p>
+          </div>
+
+          <div class="step-card" id="pista-estructura-tecla">
+            <h3 class="step-title">Doble decisión al pulsar cada tecla</h3>
+            <p class="step-explanation">El primer <code>si</code> comprueba que la partida sigue viva; el segundo decide si has acertado la columna en <code>Fila 3</code>. Rellena tú ambas ramas con lo aprendido en los retos 3, 4 y 6.</p>
+            <div class="cl-code" role="region" aria-label="Estructura anidada al pulsar A: si tiempo mayor que 0 y dentro si LED encendido en Fila 3 pos 1">
+              <div class="cl-stack">
+                <div class="cl-block cl-hat cl-button">al pulsar <span class="cl-drop">A</span></div>
+                <div class="cl-c cl-logic">
+                  <div class="cl-block cl-c-head cl-logic">
+                    si <span class="cl-bool cl-logic"><span class="cl-rep cl-vars">tiempo</span> &gt; <span class="cl-in">0</span></span> entonces
+                  </div>
+                  <div class="cl-c-body">
+                    <div class="cl-c cl-logic">
+                      <div class="cl-block cl-c-head cl-logic">
+                        si <span class="cl-bool cl-strip">¿LED encendido en <span class="cl-drop">Fila 3</span> pos <span class="cl-in">1</span>?</span> entonces
+                      </div>
+                      <div class="cl-c-body">
+                        <div class="cl-block cl-vars">cambiar <span class="cl-drop">puntos</span> por <span class="cl-in">1</span></div>
+                      </div>
+                      <div class="cl-block cl-c-mid cl-logic">si no</div>
+                      <div class="cl-c-body">
+                        <div class="cl-block cl-buzzer">tocar en <span class="cl-drop">Sonido</span> nota <span class="cl-drop">Do grave</span> durante <span class="cl-in">200</span> ms</div>
+                        <div class="cl-block cl-basic">esperar <span class="cl-in">800</span> ms</div>
+                      </div>
+                      <div class="cl-c-foot"></div>
+                    </div>
+                  </div>
+                  <div class="cl-c-foot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <h3 class="step-title">Checklist rápida si algo falla al probar</h3>
+            <ul class="step-explanation mission-steps">
+              <li><strong>¿Se pisan dos filas iguales al bajar?</strong> Revisa el orden del Reto 6: primero actualiza <code>Fila 3</code> leyendo <code>Fila 2</code>, luego <code>Fila 2</code> leyendo <code>Fila 1</code> y al final sortea <code>Fila 1</code>.</li>
+              <li><strong>¿Todas las teclas comprueban el mismo LED?</strong> Asegúrate de que al duplicar cambiaste tanto el botón del sombrero (<code>A</code>, <code>S</code>, <code>D</code>, <code>F</code>) como la posición comprobada en <code>Fila 3</code> (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) y su nota musical.</li>
+              <li><strong>¿Se borran los puntos cada segundo?</strong> Comprueba que el reloj escribe en la <code>línea 1</code> y los puntos en la <code>línea 2</code>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="desafios-pro">
+          <div class="section-header">
+            <h2 class="section-title">🚀 5. Desafíos Pro · Personaliza tu Grand Piano</h2>
+            <p class="section-desc">Cuando tu Grand Piano clásico funcione al 100%, añade tu toque propio:</p>
+          </div>
+
+          <div class="cards-grid reto-desafios">
+            <div class="card">
+              <h3 class="card-title">Tiempo extra por racha</h3>
+              <p class="card-text">Crea una variable <code>racha</code> que suba con cada acierto y vuelva a 0 al fallar. Si llega a 10 aciertos seguidos, regala <code>+3</code> segundos de tiempo.</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Colores por fila</h3>
+              <p class="card-text">Pinta <code>Fila 1</code> en cian, <code>Fila 2</code> en amarillo y <code>Fila 3</code> en verde o rosa para anticipar mejor de un vistazo cuál toca pulsar.</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Modo Supervivencia con Vidas</h3>
+              <p class="card-text">Añade un LED rojo o una tercera línea en pantalla con <code>3</code> vidas: cada tecla errónea resta una vida y si llegan a 0 termina la partida.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="autoevaluacion">
+          <div class="section-header">
+            <h2 class="section-title">📝 6. Test de Autocomprobación Final</h2>
+          </div>
+
+          <div class="quiz-container">
+            <div class="quiz-question">
+              <h3 class="quiz-question-title">1. En Grand Piano, ¿sobre qué tira LED debe comprobar cada botón si su columna está encendida?</h3>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-correct="false" data-explanation="Fila 1 es por donde entran las notas nuevas arriba del todo.">Sobre Fila 1 (la superior)</button>
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="Fila 3 es la fila inferior situada justo sobre los botones A, S, D y F.">Sobre Fila 3 (la fila inferior pegada a los botones)</button>
+              </div>
+              <div class="quiz-feedback" role="status"></div>
+            </div>
+
+            <div class="quiz-question">
+              <h3 class="quiz-question-title">2. ¿Qué efecto produce poner «esperar 800 ms» en la rama «si no» de un botón cuando el jugador falla?</h3>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="Mientras ese evento sigue esperando, la cuenta atrás continúa corriendo y penaliza aporrear teclas al azar.">Penaliza el fallo haciendo perder casi un segundo antes de que ese evento termine, mientras el reloj sigue descontando</button>
+                <button type="button" class="quiz-option" data-correct="false" data-explanation="El reloj corre en su propio evento independiente «cada 1000 ms» y no se congela.">Detiene el reloj de toda la partida durante 800 ms</button>
+              </div>
+              <div class="quiz-feedback" role="status"></div>
+            </div>
+
+            <div class="quiz-question">
+              <h3 class="quiz-question-title">3. Al llegar «tiempo» a 0 en el evento «cada 1000 ms», ¿por qué no se borra la puntuación final de la pantalla?</h3>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="«¡Fin!» se escribe solo en la línea 1, dejando intacta la línea 2 donde figura «Puntos: X».">Porque escribimos «¡Fin!» únicamente en la línea 1, respetando la línea 2 donde están los puntos</button>
+                <button type="button" class="quiz-option" data-correct="false" data-explanation="Si usaras «limpiar pantalla» sin volver a escribir la línea 2 sí desaparecerían los puntos.">Porque ejecutamos «limpiar pantalla» y nada más</button>
+              </div>
+              <div class="quiz-feedback" role="status"></div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="reto-pagination" aria-label="Navegación entre retos">
+          <a href="reto-6-cascada-led.html" class="btn btn-outline">← Anterior: Reto 6 (Cascada de 3 Tiras)</a>
+          <a href="index.html" class="btn btn-primary">🏁 Volver al Índice de los 7 Retos</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>PIAR - Aula Digital</h3>
+        <p>Portal educativo de Programación, Inteligencia Artificial y Robótica.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Temario</h4>
+        <ul class="footer-links">
+          <li><a href="../../programacion/index.html">Programación</a></li>
+          <li><a href="../index.html">Robótica</a></li>
+          <li><a href="../../ia/index.html">Inteligencia Artificial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Recursos</h4>
+        <ul class="footer-links">
+          <li><a href="../../../lab/index.html" target="_blank" rel="noopener">Abrir Circuit Lab</a></li>
+          <li><a href="index.html">Los 7 Retos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>PIAR &copy; 2026 - Departamento de Tecnología e Informática</span>
+      <span>Aprender Creando</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/main.js"></script>
+</body>
+</html>

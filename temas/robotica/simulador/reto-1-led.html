@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto 1: Faro Intermitente (LED) | PIAR</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../../../css/scratch-tutorial.css">
+  <link rel="stylesheet" href="../../../css/circuit-tutorial.css">
+</head>
+<body>
+
+  <!-- Cabecera y Navegación -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="../../../index.html" class="brand-logo">
+        <span class="brand-badge">PIAR</span>
+        <span>Portal de Aprendizaje</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="../../../index.html" class="nav-link">Inicio</a>
+        <a href="../../programacion/index.html" class="nav-link">Programación</a>
+        <a href="../index.html" class="nav-link active">Robótica <span class="nav-link-badge">Simulador</span></a>
+        <a href="../../ia/index.html" class="nav-link">Inteligencia Artificial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- Migas de pan -->
+    <nav class="breadcrumb" aria-label="Migas de pan">
+      <a href="../../../index.html">Inicio</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="../index.html">Robótica</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="index.html">Simulador</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Reto 1: Faro Intermitente</span>
+    </nav>
+
+    <div class="tutorial-layout">
+      <aside class="tutorial-sidebar">
+        <h2 class="sidebar-title">En este reto</h2>
+        <ul class="toc-list">
+          <li><a href="#el-reto" class="toc-link">1. El Reto</a></li>
+          <li><a href="#conceptos-clave" class="toc-link">2. Pines y Conceptos</a></li>
+          <li><a href="#misiones-guiadas" class="toc-link">3. Misiones Paso a Paso</a></li>
+          <li><a href="#codigo-referencia" class="toc-link">4. Pistas de Bloques</a></li>
+          <li><a href="#desafios-pro" class="toc-link">5. Desafíos Pro</a></li>
+          <li><a href="#autoevaluacion" class="toc-link">6. Test de Comprensión</a></li>
+        </ul>
+        <div class="circuit-sidebar-cta">
+          <a href="../../../lab/index.html" target="_blank" rel="noopener" class="btn btn-scratch">🔌 Abrir Circuit Lab ↗</a>
+          <p class="circuit-sidebar-note">Compatible con ESP32-C3 y RP2040-Zero</p>
+        </div>
+      </aside>
+
+      <article class="tutorial-content scratch-tutorial circuit-tutorial">
+        <header class="tutorial-header">
+          <div class="tutorial-badge-row">
+            <span class="card-badge-top badge-robotics">Tema 1 · Reto 1 de 7</span>
+            <span class="card-badge-top badge-scratch">Nivel inicial</span>
+          </div>
+          <h1 class="tutorial-title">Reto 1: Faro Intermitente (LED)</h1>
+          <p class="tutorial-lead">
+            En electrónica, el equivalente a tu primer «¡Hola, mundo!» es encender una luz. Conectarás un LED a la placa microcontroladora, cerrarás el circuito con tierra y lo programarás para crear una baliza intermitente de dos colores.
+          </p>
+        </header>
+
+        <section id="el-reto">
+          <div class="section-header">
+            <h2 class="section-title">🎯 1. Objetivo del Reto</h2>
+            <p class="section-desc">Montar un circuito con dos LEDs de distinto color que parpadeen alternándose automáticamente al pulsar Ejecutar.</p>
+          </div>
+
+          <div class="lab-launch-card">
+            <div class="lab-launch-info">
+              <p class="lab-launch-title">Piezas que vas a utilizar en el simulador</p>
+              <p class="lab-launch-desc">Empieza con un lienzo limpio. Si hay algún ejemplo cargado, elimina sus componentes o haz tus conexiones desde cero.</p>
+              <ul class="component-pills" role="list">
+                <li class="component-pill">🎛️ Placa ESP32-C3 o RP2040-Zero</li>
+                <li class="component-pill">💡 2 componentes LED</li>
+              </ul>
+            </div>
+            <div class="lab-launch-actions">
+              <a href="../../../lab/index.html" target="_blank" rel="noopener" class="btn btn-primary">🔌 Abrir Simulador ↗</a>
+            </div>
+          </div>
+
+          <div class="callout callout-info">
+            <span class="callout-icon" aria-hidden="true">💡</span>
+            <div class="callout-content">
+              <p><strong>Dos modos en Circuit Lab:</strong> mientras la simulación está detenida (<code>■ Detener</code>) puedes añadir componentes, moverlos, cambiarles el color y tirar cables. Al pulsar <code>▶ Ejecutar</code> el circuito queda fijo y cobran vida tus bloques.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="conceptos-clave">
+          <div class="section-header">
+            <h2 class="section-title">🧠 2. Pines y Conceptos Clave</h2>
+            <p class="section-desc">Para que la corriente eléctrica circule por un componente siempre necesita un camino de ida y un camino de vuelta a la placa.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">A</span>
+              <h3 class="step-title">Señal digital (GPIO) y Tierra (GND)</h3>
+            </div>
+            <p class="step-explanation">
+              Cada LED tiene dos patillas: <code>SIG</code> (señal) recibe la orden de encenderse o apagarse desde un pin numerado de la placa (<code>GPIO</code>, del <code>0</code> al <code>10</code>), y <code>GND</code> (<em>Ground</em> o tierra, 0 V) cierra el circuito. Si falta cualquiera de los dos cables, el LED nunca brillará aunque el código esté bien.
+            </p>
+            <figure class="concept-figure">
+              <div tabindex="0" role="region" aria-labelledby="tabla-pines-led" class="table-wrapper">
+                <table class="concept-table">
+                  <caption id="tabla-pines-led">Tabla de cableado para dos LEDs</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Componente</th>
+                      <th scope="col">Pin del LED</th>
+                      <th scope="col">Pin en la placa</th>
+                      <th scope="col">Función</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">LED Rojo</th>
+                      <td><code>SIG</code></td>
+                      <td><span class="pin-badge pin-gpio">GPIO 1</span> (pin <code>1</code>)</td>
+                      <td>Orden digital de encendido / apagado</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">LED Rojo</th>
+                      <td><code>GND</code></td>
+                      <td><span class="pin-badge pin-gnd">GND</span></td>
+                      <td>Retorno común a tierra (0 V)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">LED Azul</th>
+                      <td><code>SIG</code></td>
+                      <td><span class="pin-badge pin-gpio">GPIO 2</span> (pin <code>2</code>)</td>
+                      <td>Segunda señal independiente</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">LED Azul</th>
+                      <td><code>GND</code></td>
+                      <td><span class="pin-badge pin-gnd">GND</span></td>
+                      <td>Retorno común a tierra (0 V)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </figure>
+            <p class="step-explanation">
+              Puedes elegir cualquier otro <code>GPIO</code> libre (por ejemplo el <code>4</code> o el <code>5</code>): en Circuit Lab los bloques identifican el componente por su <strong>nombre</strong>, siempre que esté bien conectado a un pin <code>GPIO</code> válido y a <code>GND</code>.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">B</span>
+              <h3 class="step-title">Sin pausa no hay parpadeo</h3>
+            </div>
+            <p class="step-explanation">
+              El microcontrolador ejecuta miles de órdenes por segundo. Si pones <strong>encender</strong> y justo debajo <strong>apagar</strong> dentro de <code>para siempre</code> sin esperas intermedias, el cambio ocurre tan rápido que tus ojos no distinguen el parpadeo. Necesitas <strong>dos</strong> bloques <code>esperar ... ms</code> (1000 ms = 1 segundo): uno tras encender y otro tras apagar.
+            </p>
+            <figure class="concept-figure">
+              <figcaption>Ciclo completo de un parpadeo visible</figcaption>
+              <ol class="concept-flow" role="list">
+                <li><strong>Encender LED</strong>La placa envía corriente por el GPIO.</li>
+                <li><strong>Esperar 500 ms</strong>Mantiene la luz medio segundo.</li>
+                <li><strong>Apagar LED</strong>Corta la señal del GPIO.</li>
+                <li><strong>Esperar 500 ms</strong>Mantiene la oscuridad antes de repetir.</li>
+              </ol>
+            </figure>
+          </div>
+        </section>
+
+        <section id="misiones-guiadas">
+          <div class="section-header">
+            <h2 class="section-title">🛠️ 3. Misiones Paso a Paso</h2>
+            <p class="section-desc">Realiza cada misión en orden y verifica que funciona antes de pasar a la siguiente.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">1</span>
+              <h3 class="step-title">Conecta y enciende tu primer LED</h3>
+            </div>
+            <ol class="step-explanation mission-steps">
+              <li>En la caja de herramientas del circuito, pulsa el icono <strong>Añadir LED</strong>.</li>
+              <li>Haz clic sobre el LED para ver su barra superior: llámalo <code>Rojo</code> y elige un color rojo.</li>
+              <li>Haz clic en el círculo del pin <code>SIG</code> del LED y después en el pin <code>1</code> de la placa.</li>
+              <li>Haz clic en el pin <code>GND</code> del LED y llévalo al pin <code>GND</code> de la placa.</li>
+              <li>En el editor de bloques de la derecha, abre la categoría <strong>LED</strong> y encaja <a href="#pista-encender">encender Rojo</a> debajo de <code>al iniciar</code>.</li>
+            </ol>
+            <p class="mission-check"><strong>Comprueba.</strong> Pulsa <code>▶ Ejecutar</code>: el LED <code>Rojo</code> debe iluminarse de inmediato. Pulsa <code>■ Detener</code> para seguir editando.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">2</span>
+              <h3 class="step-title">Convierte la luz fija en un faro intermitente</h3>
+            </div>
+            <ol class="step-explanation mission-steps">
+              <li>En la categoría <strong>Básico</strong>, arrastra el sombrero <code>para siempre</code> al lienzo de bloques (puedes tirar <code>al iniciar</code> a la papelera o dejarlo vacío).</li>
+              <li>Coloca dentro de <code>para siempre</code> la secuencia para encender <code>Rojo</code>, esperar <code>400</code> ms, apagar <code>Rojo</code> y volver a esperar <code>400</code> ms (consulta la <a href="#pista-parpadeo">pista del faro</a>).</li>
+            </ol>
+            <p class="mission-check"><strong>Comprueba.</strong> Ejecuta y verifica que el LED se enciende y se apaga a ritmo constante.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">3</span>
+              <h3 class="step-title">Sirena luminosa de dos colores</h3>
+            </div>
+            <ol class="step-explanation mission-steps">
+              <li>Detén la simulación (<code>■ Detener</code>) y pulsa de nuevo <strong>Añadir LED</strong>.</li>
+              <li>Selecciona el nuevo LED, nómbralo <code>Azul</code> y cámbiale el color a azul en la barra superior.</li>
+              <li>Conecta <code>SIG</code> de <code>Azul</code> al pin <code>2</code> de la placa y su <code>GND</code> al pin <code>GND</code> de la placa.</li>
+              <li>Modifica tu bucle <code>para siempre</code> para que en la primera mitad del ciclo esté encendido <code>Rojo</code> y apagado <code>Azul</code>, y en la segunda mitad se inviertan los papeles.</li>
+            </ol>
+            <p class="mission-check"><strong>Comprueba.</strong> Al ejecutar, nunca deben verse los dos LEDs encendidos ni apagados a la vez: la luz salta de rojo a azul sin parar.</p>
+          </div>
+        </section>
+
+        <section id="codigo-referencia">
+          <div class="section-header">
+            <h2 class="section-title">🔍 4. Pistas de Bloques</h2>
+            <p class="section-desc">Usa estas piezas como guía y complétalas en tu espacio de bloques.</p>
+          </div>
+
+          <div class="step-card" id="pista-encender">
+            <h3 class="step-title">Encendido inicial</h3>
+            <p class="step-explanation">El desplegable del bloque rojo te permite escoger entre <code>encender</code> y <code>apagar</code>, y elegir el nombre de tu LED.</p>
+            <div class="cl-code" role="region" aria-label="Bloque al iniciar encendiendo LED Rojo">
+              <div class="cl-stack">
+                <div class="cl-block cl-hat cl-basic">al iniciar</div>
+                <div class="cl-block cl-led"><span class="cl-drop">encender</span> <span class="cl-drop">Rojo</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-card" id="pista-parpadeo">
+            <h3 class="step-title">Ritmo básico de parpadeo con un LED</h3>
+            <p class="step-explanation">Para la Misión 3, añade los bloques del LED <code>Azul</code> justo junto a los de <code>Rojo</code> antes de cada espera.</p>
+            <div class="cl-code" role="region" aria-label="Bucle para siempre con encender, esperar, apagar y esperar">
+              <div class="cl-stack">
+                <div class="cl-block cl-hat cl-basic">para siempre</div>
+                <div class="cl-block cl-led"><span class="cl-drop">encender</span> <span class="cl-drop">Rojo</span></div>
+                <div class="cl-block cl-basic">esperar <span class="cl-in">400</span> ms</div>
+                <div class="cl-block cl-led"><span class="cl-drop">apagar</span> <span class="cl-drop">Rojo</span></div>
+                <div class="cl-block cl-basic">esperar <span class="cl-in">400</span> ms</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="desafios-pro">
+          <div class="section-header">
+            <h2 class="section-title">🚀 5. Desafíos Pro</h2>
+            <p class="section-desc">Si terminas pronto, prueba una de estas variantes en tu circuito:</p>
+          </div>
+
+          <div class="cards-grid reto-desafios">
+            <div class="card">
+              <h3 class="card-title">Semáforo de tres luces</h3>
+              <p class="card-text">Añade un tercer LED (verde, ámbar y rojo) y haz que respete tiempos distintos: verde 1500 ms, ámbar 500 ms y rojo 1500 ms.</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Bloque «alternar»</h3>
+              <p class="card-text">Enciende solo <code>Rojo</code> en <code>al iniciar</code> y descubre cómo hacer la sirena usando el bloque <code>alternar</code> dentro de <code>cada 400 ms</code>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="autoevaluacion">
+          <div class="section-header">
+            <h2 class="section-title">📝 6. Test de Autocomprobación</h2>
+          </div>
+
+          <div class="quiz-container">
+            <div class="quiz-question">
+              <h3 class="quiz-question-title">1. Has conectado el pin SIG del LED al GPIO 1, pero al pulsar Ejecutar no se enciende. ¿Qué suele faltar?</h3>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="Sin conectar el pin GND del LED al GND de la placa el circuito eléctrico queda abierto y no circula corriente.">Conectar el pin GND del LED al GND de la placa</button>
+                <button type="button" class="quiz-option" data-correct="false" data-explanation="Un LED simple solo tiene pines SIG y GND; se alimenta directamente desde la señal del GPIO.">Conectarlo también al pin de 5V</button>
+              </div>
+              <div class="quiz-feedback" role="status"></div>
+            </div>
+
+            <div class="quiz-question">
+              <h3 class="quiz-question-title">2. ¿Qué ocurre si en «para siempre» pones encender LED, esperar 500 ms y apagar LED, olvidando la segunda espera?</h3>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-correct="false" data-explanation="Se apaga durante apenas un instante y el bucle vuelve a encenderlo enseguida.">Se queda apagado para siempre</button>
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="Al volver al inicio del bucle se reenciende al instante, así que el ojo humano lo ve prácticamente fijo encendido.">Parece que nunca se apaga porque vuelve a encenderse al instante</button>
+              </div>
+              <div class="quiz-feedback" role="status"></div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="reto-pagination" aria-label="Navegación entre retos">
+          <a href="index.html" class="btn btn-outline">← Índice del Simulador</a>
+          <a href="reto-2-boton.html" class="btn btn-primary">Siguiente: Reto 2 (Botón y Bus) →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>PIAR - Aula Digital</h3>
+        <p>Portal educativo de Programación, Inteligencia Artificial y Robótica.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Temario</h4>
+        <ul class="footer-links">
+          <li><a href="../../programacion/index.html">Programación</a></li>
+          <li><a href="../index.html">Robótica</a></li>
+          <li><a href="../../ia/index.html">Inteligencia Artificial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Recursos</h4>
+        <ul class="footer-links">
+          <li><a href="../../../lab/index.html" target="_blank" rel="noopener">Abrir Circuit Lab</a></li>
+          <li><a href="index.html">Los 7 Retos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>PIAR &copy; 2026 - Departamento de Tecnología e Informática</span>
+      <span>Aprender Creando</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/main.js"></script>
+</body>
+</html>

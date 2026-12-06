@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto 3: Mini Teclado Musical (Buzzer + Botones) | PIAR</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../../../css/scratch-tutorial.css">
+  <link rel="stylesheet" href="../../../css/circuit-tutorial.css">
+</head>
+<body>
+
+  <!-- Cabecera y Navegación -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="../../../index.html" class="brand-logo">
+        <span class="brand-badge">PIAR</span>
+        <span>Portal de Aprendizaje</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="../../../index.html" class="nav-link">Inicio</a>
+        <a href="../../programacion/index.html" class="nav-link">Programación</a>
+        <a href="../index.html" class="nav-link active">Robótica <span class="nav-link-badge">Simulador</span></a>
+        <a href="../../ia/index.html" class="nav-link">Inteligencia Artificial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- Migas de pan -->
+    <nav class="breadcrumb" aria-label="Migas de pan">
+      <a href="../../../index.html">Inicio</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="../index.html">Robótica</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="index.html">Simulador</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Reto 3: Mini Teclado Musical</span>
+    </nav>
+
+    <div class="tutorial-layout">
+      <aside class="tutorial-sidebar">
+        <h2 class="sidebar-title">En este reto</h2>
+        <ul class="toc-list">
+          <li><a href="#el-reto" class="toc-link">1. El Reto</a></li>
+          <li><a href="#conceptos-clave" class="toc-link">2. Pines y Conceptos</a></li>
+          <li><a href="#misiones-guiadas" class="toc-link">3. Misiones Paso a Paso</a></li>
+          <li><a href="#codigo-referencia" class="toc-link">4. Pistas de Bloques</a></li>
+          <li><a href="#desafios-pro" class="toc-link">5. Desafíos Pro</a></li>
+          <li><a href="#autoevaluacion" class="toc-link">6. Test de Comprensión</a></li>
+        </ul>
+        <div class="circuit-sidebar-cta">
+          <a href="../../../lab/index.html" target="_blank" rel="noopener" class="btn btn-scratch">🔌 Abrir Circuit Lab ↗</a>
+          <p class="circuit-sidebar-note">Compatible con ESP32-C3 y RP2040-Zero</p>
+        </div>
+      </aside>
+
+      <article class="tutorial-content scratch-tutorial circuit-tutorial">
+        <header class="tutorial-header">
+          <div class="tutorial-badge-row">
+            <span class="card-badge-top badge-robotics">Tema 1 · Reto 3 de 7</span>
+            <span class="card-badge-top badge-scratch">Alimentación y Audio</span>
+          </div>
+          <h1 class="tutorial-title">Reto 3: Mini Teclado Musical (Buzzer + 4 Botones)</h1>
+          <p class="tutorial-lead">
+            Muchos actuadores necesitan más energía de la que ofrece un pin de señal y suman un tercer cable de alimentación (<code>VCC</code>). Conectarás un zumbador piezoeléctrico (<strong>Buzzer</strong>) y construirás la fila de cuatro teclas musicales <code>A</code>, <code>S</code>, <code>D</code> y <code>F</code> que más adelante usaremos en <em>Grand Piano</em>.
+          </p>
+        </header>
+
+        <section id="el-reto">
+          <div class="section-header">
+            <h2 class="section-title">🎯 1. Objetivo del Reto</h2>
+            <p class="section-desc">Construir un órgano electrónico de 4 notas (<code>Do</code>, <code>Re</code>, <code>Mi</code> y <code>Fa</code>) que se pueda tocar en directo con las teclas <code>A</code>, <code>S</code>, <code>D</code> y <code>F</code> del teclado.</p>
+          </div>
+
+          <div class="lab-launch-card">
+            <div class="lab-launch-info">
+              <p class="lab-launch-title">Piezas que vas a utilizar en el simulador</p>
+              <p class="lab-launch-desc">Coloca los 4 botones en fila horizontal en la parte inferior del lienzo: te resultará muy cómodo jugar con la mano izquierda sobre A S D F.</p>
+              <ul class="component-pills" role="list">
+                <li class="component-pill">🔊 1 Buzzer</li>
+                <li class="component-pill">🔘 4 Botones (A, S, D, F)</li>
+                <li class="component-pill">➖ 1 Bus GND (6 pines)</li>
+              </ul>
+            </div>
+            <div class="lab-launch-actions">
+              <a href="../../../lab/index.html" target="_blank" rel="noopener" class="btn btn-primary">🔌 Abrir Simulador ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="conceptos-clave">
+          <div class="section-header">
+            <h2 class="section-title">🧠 2. Pines y Conceptos Clave</h2>
+            <p class="section-desc">A partir de este reto distinguirás tres familias de cables: tierra (negro), alimentación positiva (rojo/naranja) y señal digital (colores).</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">A</span>
+              <h3 class="step-title">Los tres pines del Buzzer: SIG, VCC y GND</h3>
+            </div>
+            <p class="step-explanation">
+              A diferencia de un LED simple, el módulo <strong>Buzzer</strong> tiene tres terminales: <code>VCC</code> recibe la energía de <strong>5 voltios</strong> (<span class="pin-badge pin-5v">5V</span>), <code>GND</code> cierra el circuito a tierra y <code>SIG</code> recibe la vibración rápida desde un pin <code>GPIO</code> que marca qué nota suena.
+            </p>
+            <figure class="concept-figure">
+              <div tabindex="0" role="region" aria-labelledby="tabla-pines-buzzer" class="table-wrapper">
+                <table class="concept-table">
+                  <caption id="tabla-pines-buzzer">Esquema de conexión del teclado musical</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Componente</th>
+                      <th scope="col">Pines del componente</th>
+                      <th scope="col">Conexión recomendada</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Bus GND (1 carril, 6 pines)</th>
+                      <td>Agujero 1</td>
+                      <td><span class="pin-badge pin-gnd">GND</span> de la placa</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Sonido (Buzzer)</th>
+                      <td><code>SIG</code> · <code>VCC</code> · <code>GND</code></td>
+                      <td><span class="pin-badge pin-gpio">GPIO 2</span> · <span class="pin-badge pin-5v">5V</span> · <span class="pin-badge pin-bus">Bus GND (agujero 2)</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Botón A (tecla <code>A</code>)</th>
+                      <td><code>SIG</code> · <code>GND</code></td>
+                      <td><span class="pin-badge pin-gpio">GPIO 5</span> · <span class="pin-badge pin-bus">Bus GND (agujero 3)</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Botón S (tecla <code>S</code>)</th>
+                      <td><code>SIG</code> · <code>GND</code></td>
+                      <td><span class="pin-badge pin-gpio">GPIO 6</span> · <span class="pin-badge pin-bus">Bus GND (agujero 4)</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Botón D (tecla <code>D</code>)</th>
+                      <td><code>SIG</code> · <code>GND</code></td>
+                      <td><span class="pin-badge pin-gpio">GPIO 7</span> · <span class="pin-badge pin-bus">Bus GND (agujero 5)</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Botón F (tecla <code>F</code>)</th>
+                      <td><code>SIG</code> · <code>GND</code></td>
+                      <td><span class="pin-badge pin-gpio">GPIO 8</span> · <span class="pin-badge pin-bus">Bus GND (agujero 6)</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </figure>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">B</span>
+              <h3 class="step-title">Notas musicales y frecuencias en Hz</h3>
+            </div>
+            <p class="step-explanation">
+              Cada nota musical es una vibración a cierta frecuencia medida en hercios (<code>Hz</code>): por ejemplo, <strong>La</strong> vibra 440 veces por segundo y <strong>Do grave</strong> vibra más lento (131 Hz), sonando como un aviso de fallo. El bloque <code>tocar nota ... durante ... ms</code> incluye ya la espera de esa nota antes de pasar al bloque siguiente.
+            </p>
+          </div>
+        </section>
+
+        <section id="misiones-guiadas">
+          <div class="section-header">
+            <h2 class="section-title">🛠️ 3. Misiones Paso a Paso</h2>
+            <p class="section-desc">Activa el volumen de tu ordenador para escuchar el sintetizador de audio del simulador.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">1</span>
+              <h3 class="step-title">Prueba de sonido al encender la placa</h3>
+            </div>
+            <ol class="step-explanation mission-steps">
+              <li>Añade un <strong>Buzzer</strong> y llámalo <code>Sonido</code>.</li>
+              <li>Conecta <code>SIG</code> al pin <code>2</code>, <code>VCC</code> al pin <code>5V</code> y <code>GND</code> a tierra (directo o mediante un <code>Bus GND</code> de 1 carril y 6 pines).</li>
+              <li>En <code>al iniciar</code>, encaja dos bloques seguidos de la categoría <strong>Sonido</strong> para tocar <code>Do</code> y después <code>Sol</code> durante <code>150</code> ms cada uno.</li>
+            </ol>
+            <p class="mission-check"><strong>Comprueba.</strong> Al pulsar <code>▶ Ejecutar</code> debes oír dos tonos cortos ascendentes y ver un destello violeta alrededor del buzzer.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">2</span>
+              <h3 class="step-title">Monta las dos primeras teclas: A y S</h3>
+            </div>
+            <ol class="step-explanation mission-steps">
+              <li>Detén la simulación. Si aún no pusiste el <code>Bus GND</code> (1 carril, 6 pines), añádelo y conecta su primer agujero al <code>GND</code> de la placa y otro al <code>GND</code> del buzzer.</li>
+              <li>Añade dos botones, nómbralos <code>A</code> y <code>S</code>, y asígnales las teclas <code>A</code> y <code>S</code> en la barra superior.</li>
+              <li>Conecta sus pines <code>SIG</code> a los pines <code>5</code> y <code>6</code>, y sus <code>GND</code> a huecos libres del bus.</li>
+              <li>Crea un evento <a href="#pista-tecla-nota">al pulsar</a> para cada botón que toque <code>Do</code> (en <code>A</code>) y <code>Re</code> (en <code>S</code>) durante <code>120</code> ms.</li>
+            </ol>
+            <p class="mission-check"><strong>Comprueba.</strong> Ejecuta y alterna las teclas <code>A</code> y <code>S</code> en tu teclado: cada una debe emitir una nota distinta al instante.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card-header">
+              <span class="step-number">3</span>
+              <h3 class="step-title">Completa las cuatro teclas del piano (A S D F)</h3>
+            </div>
+            <ol class="step-explanation mission-steps">
+              <li>Añade dos botones más llamados <code>D</code> y <code>F</code> con sus teclas correspondientes.</li>
+              <li>Conecta sus <code>SIG</code> a los pines <code>7</code> y <code>8</code>, y sus <code>GND</code> a los dos últimos huecos del <code>Bus GND</code>.</li>
+              <li>Prográmalos para que <code>D</code> toque <code>Mi</code> y <code>F</code> toque <code>Fa</code> durante <code>120</code> ms.</li>
+            </ol>
+            <p class="mission-check"><strong>Comprueba.</strong> Pulsa en orden <code>A - S - D - F - D - S - A</code> y comprueba que suena la escala limpia de ida y vuelta.</p>
+          </div>
+        </section>
+
+        <section id="codigo-referencia">
+          <div class="section-header">
+            <h2 class="section-title">🔍 4. Pistas de Bloques</h2>
+            <p class="section-desc">Duplica esta estructura para cada tecla cambiando el botón y la nota del desplegable.</p>
+          </div>
+
+          <div class="step-card" id="pista-tecla-nota">
+            <h3 class="step-title">Asociar un botón a una nota corta</h3>
+            <p class="step-explanation">Duraciones cortas (entre <code>90</code> y <code>150</code> ms) hacen que el teclado responda ágil cuando tocas rápido.</p>
+            <div class="cl-code" role="region" aria-label="Bloque al pulsar A tocando nota Do en Sonido durante 120 ms">
+              <div class="cl-stack">
+                <div class="cl-block cl-hat cl-button">al pulsar <span class="cl-drop">A</span></div>
+                <div class="cl-block cl-buzzer">tocar en <span class="cl-drop">Sonido</span> nota <span class="cl-drop">Do</span> durante <span class="cl-in">120</span> ms</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="desafios-pro">
+          <div class="section-header">
+            <h2 class="section-title">🚀 5. Desafíos Pro</h2>
+            <p class="section-desc">Experimenta con melodías y efectos de videojuego:</p>
+          </div>
+
+          <div class="cards-grid reto-desafios">
+            <div class="card">
+              <h3 class="card-title">Sonido de acierto y de error</h3>
+              <p class="card-text">Prueba la diferencia entre tocar una fanfarria rápida (<code>Do → Mi → Sol</code> de 80 ms) frente a un fallo (<code>Do grave</code> de 200 ms).</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Sirena por frecuencias</h3>
+              <p class="card-text">Usa un bucle <code>para</code> de Matemáticas/Bucles junto al bloque <code>tocar tono ... Hz</code> para hacer subir el tono de 300 Hz a 900 Hz.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="autoevaluacion">
+          <div class="section-header">
+            <h2 class="section-title">📝 6. Test de Autocomprobación</h2>
+          </div>
+
+          <div class="quiz-container">
+            <div class="quiz-question">
+              <h3 class="quiz-question-title">1. ¿A qué tipo de pin de la placa debe ir conectado el terminal VCC del Buzzer?</h3>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="VCC es la entrada de alimentación positiva del componente y se conecta a 5V (o 3V3).">A un pin de alimentación positiva (como 5V)</button>
+                <button type="button" class="quiz-option" data-correct="false" data-explanation="GND es tierra (0 V); Circuit Lab impide mezclar VCC con GND para evitar cortocircuitos.">Al pin GND</button>
+              </div>
+              <div class="quiz-feedback" role="status"></div>
+            </div>
+
+            <div class="quiz-question">
+              <h3 class="quiz-question-title">2. Si apilas dos bloques «tocar nota Do (200 ms)» y «tocar nota Mi (200 ms)», ¿cómo suenan?</h3>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-correct="false" data-explanation="El bloque espera los 200 ms de la primera nota antes de ejecutar el siguiente bloque.">Las dos notas a la vez mezcladas</button>
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="Cada bloque de nota dura el tiempo indicado antes de dar paso a la siguiente instrucción.">Primero Do durante 200 ms y justo después Mi durante 200 ms</button>
+              </div>
+              <div class="quiz-feedback" role="status"></div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="reto-pagination" aria-label="Navegación entre retos">
+          <a href="reto-2-boton.html" class="btn btn-outline">← Anterior: Reto 2 (Botón y Bus)</a>
+          <a href="reto-4-pantalla.html" class="btn btn-primary">Siguiente: Reto 4 (Pantalla OLED) →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>PIAR - Aula Digital</h3>
+        <p>Portal educativo de Programación, Inteligencia Artificial y Robótica.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Temario</h4>
+        <ul class="footer-links">
+          <li><a href="../../programacion/index.html">Programación</a></li>
+          <li><a href="../index.html">Robótica</a></li>
+          <li><a href="../../ia/index.html">Inteligencia Artificial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Recursos</h4>
+        <ul class="footer-links">
+          <li><a href="../../../lab/index.html" target="_blank" rel="noopener">Abrir Circuit Lab</a></li>
+          <li><a href="index.html">Los 7 Retos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>PIAR &copy; 2026 - Departamento de Tecnología e Informática</span>
+      <span>Aprender Creando</span>
+    </div>
+  </footer>
+
+  <script src="../../../js/main.js"></script>
+</body>
+</html>

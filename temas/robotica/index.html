@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bloque 3: Robótica y Sistemas de Control | PIAR</title>
+  <title>Bloque 2: Robótica y Computación Física | PIAR</title>
   <link rel="stylesheet" href="../../css/style.css">
 </head>
 <body>
@@ -15,32 +15,38 @@
         <span class="brand-badge">PIAR</span>
         <span>Portal de Aprendizaje</span>
       </a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Principal">
         <a href="../../index.html" class="nav-link">Inicio</a>
         <a href="../programacion/index.html" class="nav-link">Programación</a>
+        <a href="index.html" class="nav-link active">Robótica <span class="nav-link-badge">Bloque 2</span></a>
         <a href="../ia/index.html" class="nav-link">Inteligencia Artificial</a>
-        <a href="index.html" class="nav-link active">Robótica <span class="nav-link-badge">Bloque 3</span></a>
       </nav>
     </div>
   </header>
 
   <main class="page-container">
-    <nav class="breadcrumb" aria-label="Navegación">
+    <nav class="breadcrumb" aria-label="Migas de pan">
       <a href="../../index.html">Inicio</a>
       <span class="breadcrumb-separator">/</span>
-      <span class="breadcrumb-current">Bloque 3: Robótica</span>
+      <span class="breadcrumb-current">Bloque 2: Robótica</span>
     </nav>
 
-    <div class="hero-banner" style="background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%);">
+    <div class="hero-banner">
       <div class="hero-content">
-        <div class="hero-tag">Bloque Curricular III</div>
+        <div class="hero-tag">Bloque Curricular II · 2º Trimestre</div>
         <h1 class="hero-title">Robótica y Computación Física</h1>
         <p class="hero-subtitle">
-          Lleva tus programas al mundo real: interactúa con luces, motores, sensores de ultrasonidos y placas programables (micro:bit y Arduino) para automatizar sistemas y construir robots móviles.
+          Lleva la lógica que ya dominas al hardware: conecta LEDs, pulsadores, zumbadores, pantallas OLED y tiras LED sobre placas <strong>ESP32-C3</strong> y <strong>RP2040-Zero</strong> en nuestro simulador interactivo antes de montar circuitos físicos.
         </p>
         <div class="hero-actions">
-          <a href="#temario-robotica" class="btn btn-primary" style="color: #065f46;">
-            Explorar Temario de Robótica ↓
+          <a href="simulador/index.html" class="btn btn-primary">
+            🔌 Entrar al Tema 1: Simulador Circuit Lab
+          </a>
+          <a href="../../lab/index.html" target="_blank" rel="noopener" class="btn btn-secondary">
+            ⚡ Abrir Simulador ↗
+          </a>
+          <a href="simulador/reto-7-grand-piano.html" class="btn btn-secondary">
+            🎹 Meta Final: Grand Piano
           </a>
         </div>
       </div>
@@ -50,49 +56,49 @@
     <section id="temario-robotica">
       <div class="section-header">
         <h2 class="section-title">🦾 Temas del Bloque de Robótica</h2>
-        <p class="section-desc">Materiales didácticos y montajes de laboratorio para el tercer trimestre:</p>
+        <p class="section-desc">Empezamos diseñando y depurando circuitos sin riesgo de cortocircuitos en el simulador digital:</p>
       </div>
 
       <div class="cards-grid">
-        <!-- Tema 1 Robótica -->
-        <div class="card">
-          <span class="card-badge-top badge-robotics">Hardware</span>
-          <div class="card-icon robotics">🔌</div>
-          <h3 class="card-title">Tema 1: Sensores y Actuadores</h3>
+        <!-- Tema 1 Robótica: Activo -->
+        <div class="card" style="border: 2px solid rgba(6, 182, 212, 0.45);">
+          <span class="card-badge-top badge-robotics">En Curso</span>
+          <div class="card-icon robotics" aria-hidden="true">🔌</div>
+          <h3 class="card-title">Tema 1: Simulador de Circuitos (ESP32 y RP2040)</h3>
           <p class="card-text">
-            Los sentidos y los músculos de un robot: sensores analógicos y digitales (luz, temperatura, ultrasonidos) y actuadores (servomotores, zumbadores, pantallas LED).
+            Aprende a cablear pines de tierra (<code>GND</code>), alimentación (<code>5V</code> y <code>3V3</code>) y señales digitales (<code>GPIO</code>) paso a paso. Supera 6 retos cortos de pocos componentes hasta programar el juego completo <strong>Grand Piano</strong>.
           </p>
           <div class="card-meta">
-            <span>Circuitos básicos</span>
-            <span style="color: var(--text-light);">3er Trimestre</span>
+            <span>7 retos guiados</span>
+            <a href="simulador/index.html" style="font-weight: 700;">Explorar retos →</a>
           </div>
         </div>
 
         <!-- Tema 2 Robótica -->
         <div class="card">
-          <span class="card-badge-top badge-robotics">Microcontroladores</span>
-          <div class="card-icon robotics">📟</div>
-          <h3 class="card-title">Tema 2: Placas Programables (BBC micro:bit)</h3>
+          <span class="card-badge-top badge-scratch">Próximamente</span>
+          <div class="card-icon robotics" aria-hidden="true">📟</div>
+          <h3 class="card-title">Tema 2: Del Simulador a la Protoboard Real</h3>
           <p class="card-text">
-            Programación de la placa micro:bit mediante MakeCode y Scratch: uso de su matriz de LED, acelerómetro para detectar caídas y comunicación por radio entre placas.
+            Traslado de nuestros montajes virtuales a placas reales en el taller: lectura de pistas de protoboard, cables Dupont, resistencias y carga de código por USB.
           </p>
           <div class="card-meta">
-            <span>MakeCode & Python</span>
-            <span style="color: var(--text-light);">3er Trimestre</span>
+            <span>Taller práctico</span>
+            <span style="color: var(--text-light);">En preparación</span>
           </div>
         </div>
 
         <!-- Tema 3 Robótica -->
         <div class="card">
-          <span class="card-badge-top badge-robotics">Proyecto Final</span>
-          <div class="card-icon robotics">🤖</div>
-          <h3 class="card-title">Tema 3: Robot Móvil Siguelíneas y Esquiva-Obstáculos</h3>
+          <span class="card-badge-top badge-ai">Proyecto Integrador</span>
+          <div class="card-icon robotics" aria-hidden="true">🤖</div>
+          <h3 class="card-title">Tema 3: Sensores y Robots Móviles</h3>
           <p class="card-text">
-            Construcción y calibración de un chasis con ruedas motrices capaz de navegar autónomamente por un circuito cerrado y frenar ante peligros.
+            Construcción y calibración de sistemas autónomos capaces de medir distancias, detectar obstáculos y accionar motores de forma coordinada.
           </p>
           <div class="card-meta">
-            <span>Proyecto Integrador</span>
-            <span style="color: var(--text-light);">3er Trimestre</span>
+            <span>Robótica autónoma</span>
+            <span style="color: var(--text-light);">En preparación</span>
           </div>
         </div>
       </div>
@@ -109,13 +115,14 @@
         <h4>Temario</h4>
         <ul class="footer-links">
           <li><a href="../programacion/index.html">Programación</a></li>
-          <li><a href="../ia/index.html">Inteligencia Artificial</a></li>
           <li><a href="index.html">Robótica</a></li>
+          <li><a href="../ia/index.html">Inteligencia Artificial</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Recursos</h4>
+        <h4>Herramientas</h4>
         <ul class="footer-links">
+          <li><a href="../../lab/index.html" target="_blank" rel="noopener">Circuit Lab (Simulador)</a></li>
           <li><a href="../../index.html">Página Principal</a></li>
         </ul>
       </div>

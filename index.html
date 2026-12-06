@@ -18,11 +18,11 @@
           <span class="brand-subtitle">Programación · IA · Robótica</span>
         </div>
       </a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Principal">
         <a href="index.html" class="nav-link active">Inicio</a>
-        <a href="temas/programacion/index.html" class="nav-link">Programación <span class="nav-link-badge">Scratch</span></a>
+        <a href="temas/programacion/index.html" class="nav-link">Programación</a>
+        <a href="temas/robotica/index.html" class="nav-link">Robótica <span class="nav-link-badge">Simulador</span></a>
         <a href="temas/ia/index.html" class="nav-link">Inteligencia Artificial</a>
-        <a href="temas/robotica/index.html" class="nav-link">Robótica</a>
       </nav>
     </div>
   </header>
@@ -37,8 +37,11 @@
           Bienvenido al portal didáctico de PIAR. Aquí encontrarás las guías paso a paso, simuladores interactivos, materiales de clase y desafíos prácticos organizados por temas.
         </p>
         <div class="hero-actions">
-          <a href="temas/programacion/scratch/trampolin.html" class="btn btn-primary">
-            🚀 Empezar con el Proyecto 1: El Trampolín
+          <a href="temas/robotica/simulador/index.html" class="btn btn-primary">
+            🦾 Empezar Tema 2: Simulador de Robótica
+          </a>
+          <a href="lab/index.html" target="_blank" rel="noopener" class="btn btn-secondary">
+            🔌 Abrir Circuit Lab ↗
           </a>
           <a href="#bloques-tematicos" class="btn btn-secondary">
             Ver Todos los Temas ↓
@@ -47,39 +50,36 @@
       </div>
     </div>
 
-    <!-- Destacado del Tema Actual: Scratch -->
+    <!-- Destacado del Tema Actual: Robótica con Circuit Lab -->
     <section style="margin-bottom: 3.5rem;">
       <div style="background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%); border: 2px solid #f59e0b; border-radius: var(--radius-lg); padding: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
-        <div style="max-width: 650px;">
+        <div style="max-width: 680px;">
           <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: #fde68a; color: #92400e; font-weight: 700; font-size: 0.8rem; padding: 0.25rem 0.6rem; border-radius: var(--radius-full); text-transform: uppercase; margin-bottom: 0.75rem;">
-            📌 Tema en curso: 1er Trimestre
+            📌 Tema en curso: 2º Trimestre
           </div>
           <h2 style="font-size: 1.6rem; font-weight: 800; color: #78350f; margin-bottom: 0.5rem;">
-            Tema 1: Programación Creativa con Scratch
+            Tema 2: Robótica y Circuitos con Circuit Lab
           </h2>
           <p style="color: #92400e; line-height: 1.5; font-size: 1rem; margin-bottom: 1rem;">
-            Ya está disponible el primer gran reto para los alumnos: <strong>Acrobacias en el Trampolín</strong>. Incluye simulador visual en canvas, explicación del plano cartesiano, bucles y guía de autocomprobación.
+            Con el bloque de Programación finalizado, damos el salto a la electrónica interactiva con placas <strong>ESP32-C3</strong> y <strong>RP2040-Zero</strong>. Supera los 6 micro-retos de cableado y bloques (LED, botones, buzzer, pantalla OLED y tiras LED) hasta construir el juego musical <strong>Grand Piano</strong>.
           </p>
           <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-            <a href="temas/programacion/scratch/trampolin.html" class="btn btn-scratch">
-              Proyecto 1: El Trampolín →
+            <a href="temas/robotica/simulador/reto-1-led.html" class="btn btn-scratch">
+              Reto 1: Faro LED →
             </a>
-            <a href="temas/programacion/scratch/atrapa-objetos.html" class="btn btn-primary">
-              Proyecto 2: Robot Recolector →
+            <a href="temas/robotica/simulador/index.html" class="btn btn-primary">
+              Ver los 7 Retos →
             </a>
-            <a href="temas/programacion/scratch/laberinto.html" class="btn btn-primary" style="background: #7c3aed; border-color: #7c3aed;">
-              Proyecto 3: Laberinto Mágico →
+            <a href="temas/robotica/simulador/reto-7-grand-piano.html" class="btn btn-primary">
+              Reto Final: Grand Piano →
             </a>
-            <a href="temas/programacion/scratch/codigo-colores.html" class="btn btn-primary">
-              Proyecto 4: Código de colores →
-            </a>
-            <a href="temas/programacion/scratch/index.html" class="btn btn-outline" style="border-color: #d97706; color: #92400e;">
-              Ver Índice de Scratch
+            <a href="lab/index.html" target="_blank" rel="noopener" class="btn btn-outline">
+              Abrir Simulador Circuit Lab ↗
             </a>
           </div>
         </div>
-        <div style="font-size: 5rem; line-height: 1; user-select: none;">
-          🐱🤸
+        <div style="font-size: 4.5rem; line-height: 1; user-select: none;" aria-hidden="true">
+          🔌🎹
         </div>
       </div>
     </section>
@@ -94,43 +94,43 @@
       <div class="cards-grid">
         <!-- Bloque 1 -->
         <div class="card" style="border-top: 5px solid var(--color-prog);">
-          <span class="card-badge-top badge-prog">Bloque I</span>
-          <div class="card-icon prog">💻</div>
+          <span class="card-badge-top badge-prog">Finalizado</span>
+          <div class="card-icon prog" aria-hidden="true">💻</div>
           <h3 class="card-title">1. Programación</h3>
           <p class="card-text">
-            Desarrollo del pensamiento computacional mediante algorítmica secuencial, bucles, condicionales, variables y modularidad. Empezamos con bloques visuales en <strong>Scratch</strong> y avanzamos hacia el código con <strong>Python</strong>.
+            Desarrollo del pensamiento computacional mediante algorítmica secuencial, bucles, condicionales, variables y listas a través de videojuegos creativos en <strong>Scratch</strong>.
           </p>
           <div class="card-meta">
-            <span>Trimestre 1</span>
-            <a href="temas/programacion/index.html" style="font-weight: 700;">Acceder al bloque →</a>
+            <span>Trimestre 1 · Completado</span>
+            <a href="temas/programacion/index.html" style="font-weight: 700;">Repasar bloque →</a>
           </div>
         </div>
 
         <!-- Bloque 2 -->
-        <div class="card" style="border-top: 5px solid var(--color-ai);">
-          <span class="card-badge-top badge-ai">Bloque II</span>
-          <div class="card-icon ai">🤖</div>
-          <h3 class="card-title">2. Inteligencia Artificial</h3>
+        <div class="card" style="border: 2px solid rgba(6, 182, 212, 0.45);">
+          <span class="card-badge-top badge-robotics">En Curso</span>
+          <div class="card-icon robotics" aria-hidden="true">🦾</div>
+          <h3 class="card-title">2. Robótica</h3>
           <p class="card-text">
-            Comprensión de los sistemas inteligentes: cómo aprenden las máquinas a partir de datos (Machine Learning), entrenamiento de modelos de visión y sonido con <strong>Teachable Machine</strong> y reflexión sobre la ética digital.
+            Computación física y electrónica digital. Empezamos en el simulador <strong>Circuit Lab</strong> (placas <strong>ESP32-C3</strong> y <strong>RP2040-Zero</strong>) conectando botones, LEDs, tiras LED, buzzer y pantalla OLED antes de pasar al montaje real.
           </p>
           <div class="card-meta">
-            <span>Trimestre 2</span>
-            <a href="temas/ia/index.html" style="font-weight: 700;">Acceder al bloque →</a>
+            <span>Trimestre 2 · Activo</span>
+            <a href="temas/robotica/index.html" style="font-weight: 700;">Acceder al bloque →</a>
           </div>
         </div>
 
         <!-- Bloque 3 -->
-        <div class="card" style="border-top: 5px solid var(--color-robotics);">
-          <span class="card-badge-top badge-robotics">Bloque III</span>
-          <div class="card-icon robotics">🦾</div>
-          <h3 class="card-title">3. Robótica</h3>
+        <div class="card" style="border-top: 5px solid var(--color-ai);">
+          <span class="card-badge-top badge-ai">Bloque III</span>
+          <div class="card-icon ai" aria-hidden="true">🤖</div>
+          <h3 class="card-title">3. Inteligencia Artificial</h3>
           <p class="card-text">
-            Computación física aplicada al mundo real. Sensores, actuadores, placas controladoras programables (<strong>BBC micro:bit</strong> y <strong>Arduino</strong>) y construcción de robots móviles autónomos.
+            Comprensión de los sistemas inteligentes: cómo aprenden las máquinas a partir de datos (Machine Learning), entrenamiento de modelos de visión y sonido con <strong>Teachable Machine</strong> y reflexión sobre la ética digital.
           </p>
           <div class="card-meta">
             <span>Trimestre 3</span>
-            <a href="temas/robotica/index.html" style="font-weight: 700;">Acceder al bloque →</a>
+            <a href="temas/ia/index.html" style="font-weight: 700;">Acceder al bloque →</a>
           </div>
         </div>
       </div>
@@ -189,18 +189,18 @@
       <div class="footer-col">
         <h4>Temario</h4>
         <ul class="footer-links">
-          <li><a href="temas/programacion/scratch/index.html">Scratch Creativo</a></li>
-          <li><a href="temas/programacion/index.html">Programación</a></li>
-          <li><a href="temas/ia/index.html">Inteligencia Artificial</a></li>
-          <li><a href="temas/robotica/index.html">Robótica</a></li>
+          <li><a href="temas/programacion/index.html">1. Programación</a></li>
+          <li><a href="temas/robotica/index.html">2. Robótica</a></li>
+          <li><a href="temas/robotica/simulador/index.html">Simulador Circuit Lab</a></li>
+          <li><a href="temas/ia/index.html">3. Inteligencia Artificial</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Herramientas Web</h4>
         <ul class="footer-links">
+          <li><a href="lab/index.html" target="_blank" rel="noopener">Circuit Lab (ESP32 / RP2040)</a></li>
           <li><a href="https://scratch.mit.edu" target="_blank" rel="noopener">Scratch MIT</a></li>
           <li><a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Teachable Machine</a></li>
-          <li><a href="https://makecode.microbit.org/" target="_blank" rel="noopener">MakeCode micro:bit</a></li>
         </ul>
       </div>
     </div>
