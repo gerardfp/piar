@@ -29,13 +29,6 @@
   font-size: 0.85rem;
 }
 
-.circuit-sidebar-note {
-  font-size: 0.76rem;
-  color: var(--text-light);
-  text-align: center;
-  line-height: 1.4;
-}
-
 /* Panel de lanzamiento rápido hacia /lab */
 .lab-launch-card {
   margin-block: 1.25rem;
