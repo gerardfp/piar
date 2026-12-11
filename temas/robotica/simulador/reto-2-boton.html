@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../../../css/style.css">
   <link rel="stylesheet" href="../../../css/scratch-tutorial.css">
   <link rel="stylesheet" href="../../../css/circuit-tutorial.css">
+  <link rel="stylesheet" href="../../../css/boton-preview.css">
 </head>
 <body>
 
@@ -70,6 +71,23 @@
           <div class="section-header">
             <h2 class="section-title">🎯 1. Objetivo del Reto</h2>
             <p class="section-desc">Controlar un LED mediante un pulsador (haciendo clic sobre él o pulsando la tecla <code>A</code>), manteniendo el cableado limpio con un Bus de tierra.</p>
+          </div>
+
+          <div class="boton-preview" id="boton-preview">
+            <h3 class="step-title">Prueba el resultado final</h3>
+            <label for="boton-preview-modo">Modo</label>
+            <select id="boton-preview-modo">
+              <option value="linterna">Linterna</option>
+              <option value="interruptor">Interruptor</option>
+            </select>
+            <p id="boton-preview-ayuda">Mantén pulsado el botón o la tecla A para encender el LED.</p>
+            <div class="boton-preview-circuito">
+              <button type="button" class="btn btn-primary" aria-describedby="boton-preview-ayuda">Botón A</button>
+              <div>
+                <span class="boton-preview-luz" aria-hidden="true"></span>
+                <output>LED apagado</output>
+              </div>
+            </div>
           </div>
 
           <div class="lab-launch-card">
@@ -329,5 +347,6 @@
   </footer>
 
   <script src="../../../js/main.js"></script>
+  <script src="../../../js/boton-preview.js"></script>
 </body>
 </html>
