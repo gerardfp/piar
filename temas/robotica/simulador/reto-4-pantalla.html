@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../../../css/style.css">
   <link rel="stylesheet" href="../../../css/scratch-tutorial.css">
   <link rel="stylesheet" href="../../../css/circuit-tutorial.css">
+  <link rel="stylesheet" href="../../../css/boton-preview.css">
 </head>
 <body>
 
@@ -70,6 +71,20 @@
           <div class="section-header">
             <h2 class="section-title">🎯 1. Objetivo del Reto</h2>
             <p class="section-desc">Crear un minijuego de velocidad: tienes 10 segundos en pantalla para pulsar el botón tantas veces como puedas; cuando el reloj llegue a 0, el marcador muestra <code>¡Fin!</code> y deja de sumar puntos.</p>
+          </div>
+
+          <div class="boton-preview" id="marcador-preview">
+            <h3 class="step-title">Prueba el resultado final</h3>
+            <p>La primera pulsación inicia los 10 segundos y suma un punto. Pulsa el botón o usa la tecla A o Espacio.</p>
+            <div class="boton-preview-circuito">
+              <div class="marcador-oled">
+                <div data-reloj>Tiempo: 10</div>
+                <div>Puntos: <span data-puntos>0</span></div>
+              </div>
+              <button type="button" class="btn btn-primary" data-pulsar>Botón A</button>
+              <button type="button" class="btn btn-secondary" data-reiniciar>Reiniciar</button>
+            </div>
+            <div role="status"></div>
           </div>
 
           <div class="lab-launch-card">
@@ -325,5 +340,6 @@
   </footer>
 
   <script src="../../../js/main.js"></script>
+  <script src="../../../js/marcador-preview.js"></script>
 </body>
 </html>

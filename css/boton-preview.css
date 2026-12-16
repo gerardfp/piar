@@ -44,3 +44,15 @@
   background: radial-gradient(ellipse at 32% 24%, #fff9, transparent 26%), #ff5549;
   box-shadow: 0 0 1.8rem #ff5549;
 }
+
+.marcador-oled {
+  padding: .6rem 1rem;
+  border: .4rem solid #31587b;
+  border-radius: .5rem;
+  background: #030b12;
+  color: #87efff;
+  text-shadow: 0 0 .45rem #28ccff80;
+  text-align: left;
+  font: bold 1.25rem/1.5 monospace;
+  min-width: 11ch;
+}
