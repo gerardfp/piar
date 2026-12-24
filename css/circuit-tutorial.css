@@ -29,39 +29,63 @@
   font-size: 0.85rem;
 }
 
-/* Panel de lanzamiento rápido hacia /lab */
-.lab-launch-card {
-  margin-block: 1.25rem;
-  padding: 1.25rem 1.35rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(6, 182, 212, 0.38);
-  background: linear-gradient(135deg, #0b1e36 0%, #102d4f 60%, #133b63 100%);
-  color: #f1f5f9;
+.circuit-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: .875rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.circuit-part {
+  position: relative;
+  padding: 1rem 1rem 1rem 6.25rem;
+  min-height: 6.75rem;
+  border: 1px solid #d5e4ef;
+  border-radius: 1rem;
+  background: #f7fbff;
+}
+
+.part-image {
+  position: absolute;
+  inset: 1rem auto auto .75rem;
   display: flex;
-  flex-wrap: wrap;
-  align-items: safe center;
-  justify-content: space-between;
-  gap: 1.1rem;
-  box-shadow: var(--shadow-md);
+  align-items: center;
+  justify-content: center;
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: .75rem;
+  background: #e2effb;
+  color: #42637e;
 }
 
-.lab-launch-info {
-  flex: 1 1 18rem;
-  min-inline-size: 0;
+.part-image img {
+  width: 2.1rem;
 }
 
-.lab-launch-title {
-  font-size: 1.05rem;
+.part-image img:only-child {
+  width: 3.5rem;
+  filter: drop-shadow(0 3px 2px #14334b24);
+}
+
+.circuit-part dt {
   font-weight: 700;
-  color: #ffffff;
-  margin-block-end: 0.35rem;
+  color: #123559;
 }
 
-.lab-launch-desc {
-  font-size: 0.88rem;
-  color: #cbd8e6;
+.part-count {
+  display: inline-block;
+  min-width: 1.5rem;
+  line-height: 1.5rem;
+  text-align: center;
+  border-radius: 50%;
+  color: white;
+  background: #076da1;
+}
+
+.circuit-part dd {
+  margin: .4rem 0 0;
+  color: #36506b;
   line-height: 1.45;
-  margin-block-end: 0.65rem;
 }
 
 .component-pills {
@@ -91,23 +115,6 @@
   background: #edf5fc;
   border-color: #c6ddf2;
   color: #154366;
-}
-
-.lab-launch-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-.lab-launch-actions .btn-primary {
-  background: #ffffff !important;
-  color: #0c4a6e !important;
-  border-color: #ffffff !important;
-}
-
-.lab-launch-actions .btn-primary:hover {
-  background: #e0f2fe !important;
-  color: #0369a1 !important;
 }
 
 /* Insignias de pines con los mismos colores de cables de Circuit Lab */
@@ -399,3 +406,63 @@
 .reto-desafios {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
 }
+
+#circuito-electronico {
+  margin-bottom: 1.5rem;
+}
+
+#circuito-electronico tbody th {
+  vertical-align: middle;
+  background: #e2effb;
+}
+#circuito-electronico tbody + tbody {
+  border-top: 2px solid #aac4dd;
+}
+#circuito-electronico .pin-badge { white-space: normal; }
+
+.circuit-demo {
+  margin: 1.25rem 0;
+  text-align: center;
+}
+.demo-board {
+  width: min(100%, 24rem);
+  margin: 1rem auto;
+  padding: 1rem;
+  background: #10233b;
+  color: white;
+  border-radius: 1rem;
+}
+.demo-lights, .demo-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .5rem;
+}
+.demo-lights span {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: .25rem auto;
+  border-radius: 50%;
+  background: #344b64;
+}
+.demo-lights .lit {
+  background: #ffbf42;
+  box-shadow: 0 0 14px #ffa927;
+  outline: 2px solid white;
+}
+.demo-keys button {
+  margin-top: .6rem;
+  min-height: 3rem;
+  border: 0;
+  border-radius: .5rem;
+  background: #edf6ff;
+  color: #10233b;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.demo-keys button:only-child { grid-column: 1 / -1; }
+.demo-keys button:active { background: #ffbf42; }
+.demo-keys button:disabled { opacity: .6; cursor: default; }
+.demo-board output { display: block; min-height: 1.6em; margin-top: .6rem; }
+.miss .demo-board output { color: #ff9898; }
+.demo-score { color: #74f5d1; font: bold 1rem monospace; margin-bottom: .75rem; }

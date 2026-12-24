@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reto 4: Marcador Contrarreloj (Pantalla OLED) | PIAR</title>
+  <title>Reto 4: Marcador Contrarreloj | PIAR</title>
   <link rel="stylesheet" href="../../../css/style.css">
   <link rel="stylesheet" href="../../../css/scratch-tutorial.css">
   <link rel="stylesheet" href="../../../css/circuit-tutorial.css">
@@ -43,12 +43,13 @@
       <aside class="tutorial-sidebar">
         <h2 class="sidebar-title">En este reto</h2>
         <ul class="toc-list">
-          <li><a href="#el-reto" class="toc-link">1. El Reto</a></li>
-          <li><a href="#conceptos-clave" class="toc-link">2. Pines y Conceptos</a></li>
-          <li><a href="#misiones-guiadas" class="toc-link">3. Misiones Paso a Paso</a></li>
-          <li><a href="#codigo-referencia" class="toc-link">4. Pistas de Bloques</a></li>
-          <li><a href="#desafios-pro" class="toc-link">5. Desafíos Pro</a></li>
-          <li><a href="#autoevaluacion" class="toc-link">6. Test de Comprensión</a></li>
+          <li><a href="#el-reto" class="toc-link">1. El reto</a></li>
+          <li><a href="#conceptos-clave" class="toc-link">2. Conceptos clave</a></li>
+          <li><a href="#circuito-electronico" class="toc-link">3. Circuito electrónico</a></li>
+          <li><a href="#misiones-guiadas" class="toc-link">4. Misiones</a></li>
+          <li><a href="#codigo-referencia" class="toc-link">5. Pistas</a></li>
+          <li><a href="#desafios-pro" class="toc-link">6. Desafíos Pro</a></li>
+          <li><a href="#autoevaluacion" class="toc-link">7. Test de comprensión</a></li>
         </ul>
         <div class="circuit-sidebar-cta">
           <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener" class="btn btn-scratch">🔌 Abrir Circuit Lab ↗</a>
@@ -61,16 +62,16 @@
             <span class="card-badge-top badge-robotics">Tema 1 · Reto 4 de 7</span>
             <span class="card-badge-top badge-scratch">Pantalla I²C y Reloj</span>
           </div>
-          <h1 class="tutorial-title">Reto 4: Marcador Contrarreloj (Pantalla OLED + Botón)</h1>
+          <h1 class="tutorial-title">Reto 4: Marcador Contrarreloj</h1>
           <p class="tutorial-lead">
-            Para mostrar la puntuación y el tiempo restante de una partida conectaremos una <strong>Pantalla OLED</strong>. Descubrirás cómo funciona su comunicación de dos cables (<code>SDA</code> y <code>SCL</code>), cómo escribir en líneas independientes y cómo programar exactamente el marcador contrarreloj que usará <em>Grand Piano</em>.
+            Vas a crear un marcador para un juego de velocidad. En la primera línea de la <strong>pantalla OLED</strong> verás cuánto tiempo queda. En la segunda verás tus puntos.
           </p>
         </header>
 
         <section id="el-reto">
           <div class="section-header">
-            <h2 class="section-title">🎯 1. Objetivo del Reto</h2>
-            <p class="section-desc">Crear un minijuego de velocidad: tienes 10 segundos en pantalla para pulsar el botón tantas veces como puedas; cuando el reloj llegue a 0, el marcador muestra <code>¡Fin!</code> y deja de sumar puntos.</p>
+            <h2 class="section-title">🎯 1. El reto</h2>
+            <p class="section-desc">Pulsa el botón tantas veces como puedas en 10 segundos. Cada pulsación suma un punto. Cuando aparezca <code>¡Fin!</code>, mira tu puntuación.</p>
           </div>
 
           <div class="boton-preview" id="marcador-preview">
@@ -87,26 +88,12 @@
             <div role="status"></div>
           </div>
 
-          <div class="lab-launch-card">
-            <div class="lab-launch-info">
-              <p class="lab-launch-title">Piezas que vas a utilizar en el simulador</p>
-              <p class="lab-launch-desc">Este marcador con las variables <code>tiempo</code> y <code>puntos</code> será idéntico al del proyecto final.</p>
-              <ul class="component-pills" role="list">
-                <li class="component-pill">📟 1 Pantalla OLED</li>
-                <li class="component-pill">🔘 1 Botón (tecla Espacio o A)</li>
-                <li class="component-pill">➖ 1 Bus GND</li>
-              </ul>
-            </div>
-            <div class="lab-launch-actions">
-              <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener" class="btn btn-primary">🔌 Abrir Simulador ↗</a>
-            </div>
-          </div>
         </section>
 
         <section id="conceptos-clave">
           <div class="section-header">
-            <h2 class="section-title">🧠 2. Pines y Conceptos Clave</h2>
-            <p class="section-desc">La pantalla recibe letras y números completos a través de un protocolo llamado I²C que usa cuatro cables.</p>
+            <h2 class="section-title">🧠 2. Conceptos clave</h2>
+            <p class="section-desc">La pantalla necesita cuatro cables. Dos sirven para que reciba energía y los otros dos para que la placa le indique qué mostrar. Esta forma de enviar información se llama I²C.</p>
           </div>
 
           <div class="step-card">
@@ -115,44 +102,8 @@
               <h3 class="step-title">Los cuatro pines de la Pantalla OLED</h3>
             </div>
             <p class="step-explanation">
-              Además de <code>VCC</code> (alimentada habitualmente a <strong>3,3 V</strong>: pin <code>3V</code> en ESP32-C3 o <code>3V3</code> en RP2040-Zero) y <code>GND</code>, la pantalla tiene dos cables de comunicación que van a dos pines <code>GPIO</code> distintos: <code>SDA</code> (por donde viajan los datos del texto) y <code>SCL</code> (el reloj que marca el ritmo de lectura).
+              Conecta <code>VCC</code> a <code>3V</code> en la ESP32-C3 o a <code>3V3</code> en la RP2040-Zero. Conecta <code>GND</code> a tierra. Por <code>SDA</code> llegan las letras y los números. La señal de <code>SCL</code> indica cuándo leer cada dato.
             </p>
-            <figure class="concept-figure">
-              <div tabindex="0" role="region" aria-labelledby="tabla-pines-pantalla" class="table-wrapper">
-                <table class="concept-table">
-                  <caption id="tabla-pines-pantalla">Conexión de la pantalla OLED y el pulsador</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Componente</th>
-                      <th scope="col">Pin</th>
-                      <th scope="col">Destino en la placa / bus</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Bus GND</th>
-                      <td>Agujero 1</td>
-                      <td><span class="pin-badge pin-gnd">GND</span> de la placa</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Marcador (Pantalla)</th>
-                      <td><code>SDA</code> · <code>SCL</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 3</span> · <span class="pin-badge pin-gpio">GPIO 9</span></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Marcador (Pantalla)</th>
-                      <td><code>VCC</code> · <code>GND</code></td>
-                      <td><span class="pin-badge pin-3v">3V / 3V3</span> · <span class="pin-badge pin-bus">Bus GND (agujero 2)</span></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Botón</th>
-                      <td><code>SIG</code> · <code>GND</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 5</span> · <span class="pin-badge pin-bus">Bus GND (agujero 3)</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </figure>
           </div>
 
           <div class="step-card">
@@ -161,21 +112,107 @@
               <h3 class="step-title">Escribir por líneas sin borrar el resto</h3>
             </div>
             <p class="step-explanation">
-              En la categoría <strong>Pantalla</strong> verás dos bloques parecidos: <code>mostrar texto</code> sustituye toda la pantalla de golpe, mientras que <code>mostrar en ... línea (1) texto (...)</code> actualiza <strong>únicamente esa fila</strong> conservando las demás. Así el reloj puede cambiar la línea 1 cada segundo sin borrar los puntos de la línea 2.
+              El bloque <code>mostrar texto</code> cambia toda la pantalla. En cambio, <code>mostrar en ... línea (1) texto (...)</code> solo cambia la línea que elijas. Así puedes cambiar el tiempo sin borrar los puntos.
             </p>
             <figure class="concept-figure">
               <figcaption>Distribución de las dos líneas del marcador</figcaption>
               <ol class="concept-flow" role="list">
                 <li><strong>Línea 1 · Tiempo</strong>Se actualiza cada <code>1000 ms</code> (1 s) hasta mostrar <code>¡Fin!</code>.</li>
-                <li><strong>Línea 2 · Puntos</strong>Se actualiza al pulsar el botón usando <code>unir "Puntos: "</code> + variable.</li>
+                <li><strong>Línea 2 · Puntos</strong>El bloque <code>unir</code> junta la palabra «Puntos» con el número que llevas. Por ejemplo, «Puntos: 5».</li>
               </ol>
             </figure>
           </div>
         </section>
 
+        <section id="circuito-electronico">
+          <div class="section-header">
+            <h2 class="section-title">🔌 3. Circuito electrónico</h2>
+          </div>
+          <h3 class="step-title">¿Qué piezas necesitas y para qué sirven?</h3>
+          <dl class="circuit-parts">
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/esp32.svg" alt=""> o <img src="../../../assets/img/circuit-lab/rp2040.svg" alt=""></span>
+                <span class="part-count">1</span> placa
+              </dt>
+              <dd>Elige la ESP32-C3 o la RP2040-Zero. La placa ejecuta tu programa y controla las piezas.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/screen.svg" alt=""></span>
+                <span class="part-count">1</span> pantalla OLED
+              </dt>
+              <dd>Muestra los segundos que quedan en la primera línea y tus puntos en la segunda.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/button.svg" alt=""></span>
+                <span class="part-count">1</span> botón
+              </dt>
+              <dd>Suma un punto cada vez que lo pulsas mientras queda tiempo. Puedes usar la tecla A o la barra espaciadora.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/bus.svg" alt=""></span>
+                <span class="part-count">1</span> bus GND
+              </dt>
+              <dd>Permite conectar la pantalla y el botón al mismo pin GND de la placa.</dd>
+            </div>
+          </dl>
+          <div tabindex="0" role="region" aria-labelledby="tabla-pines-pantalla" class="table-wrapper">
+            <table class="concept-table">
+              <caption id="tabla-pines-pantalla">Conexión de la pantalla OLED y el pulsador</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Componente</th>
+                  <th scope="col">Pin</th>
+                  <th scope="col">Destino</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="1">Bus GND</th>
+                  <td><code>Agujero 1</code></td>
+                  <td><span class="pin-badge pin-gnd">GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="4">Marcador (OLED)</th>
+                  <td><code>SDA</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 3</span></td>
+                </tr>
+                <tr>
+                  <td><code>SCL</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 9</span></td>
+                </tr>
+                <tr>
+                  <td><code>VCC</code></td>
+                  <td><span class="pin-badge pin-3v">3V / 3V3</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 2</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Botón A</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 5</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 3</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         <section id="misiones-guiadas">
           <div class="section-header">
-            <h2 class="section-title">🛠️ 3. Misiones Paso a Paso</h2>
+            <h2 class="section-title">🛠️ 4. Misiones</h2>
             <p class="section-desc">Construye primero el texto fijo, después el contador de clics y finalmente la cuenta atrás.</p>
           </div>
 
@@ -198,9 +235,9 @@
             </div>
             <ol class="step-explanation mission-steps">
               <li>Añade un <strong>Botón</strong> (asóciale la tecla <code>Espacio</code> o <code>A</code>) conectado al pin <code>5</code> y al <code>Bus GND</code>.</li>
-              <li>En la categoría <strong>Variables</strong>, pulsa <strong>Crear variable...</strong> y crea <code>puntos</code>.</li>
+              <li>Una variable guarda un dato que puede cambiar, como tu puntuación. En <strong>Variables</strong>, pulsa <strong>Crear variable...</strong> y crea <code>puntos</code>.</li>
               <li>En <code>al iniciar</code>, pon <code>fijar puntos a 0</code> y usa el bloque naranja <a href="#pista-unir-linea">unir</a> para mostrar <code>Puntos: </code> seguido de la variable <code>puntos</code> en la línea <code>2</code>.</li>
-              <li>En <code>al pulsar</code> el botón, usa <code>cambiar puntos por 1</code> y vuelve a refrescar la línea <code>2</code> de la pantalla.</li>
+              <li>En <code>al pulsar</code> el botón, usa <code>cambiar puntos por 1</code> y vuelve a mostrar los puntos en la línea <code>2</code> de la pantalla.</li>
             </ol>
             <p class="mission-check"><strong>Comprueba.</strong> Ejecuta y pulsa varias veces el botón: la línea 2 sube de 1 en 1 mientras la línea 1 permanece intacta.</p>
           </div>
@@ -212,9 +249,9 @@
             </div>
             <ol class="step-explanation mission-steps">
               <li>Crea una segunda variable llamada <code>tiempo</code>. En <code>al iniciar</code>, fíjala a <code>10</code> y muéstrala en la línea <code>1</code> con <code>unir "Tiempo: "</code> y <code>tiempo</code>.</li>
-              <li>En <strong>Básico</strong>, saca el sombrero <a href="#pista-reloj">cada 1000 ms</a>. Dentro, comprueba <code>si tiempo &gt; 0</code>: en ese caso cambia <code>tiempo</code> por <code>-1</code>.</li>
+              <li>En <strong>Básico</strong>, saca el bloque <a href="#pista-reloj">cada 1000 ms</a>. Dentro, comprueba <code>si tiempo &gt; 0</code>: en ese caso cambia <code>tiempo</code> por <code>-1</code>.</li>
               <li>Justo después de restar, usa un <code>si ... si no</code>: si <code>tiempo &gt; 0</code>, actualiza la línea <code>1</code> con el nuevo tiempo; <code>si no</code>, muestra <code>¡Fin!</code> en la línea <code>1</code>.</li>
-              <li>Protege también el evento del botón metiendo sus bloques dentro de un <code>si tiempo &gt; 0</code> para que no se puedan hacer trampas cuando acabe el tiempo.</li>
+              <li>Coloca los bloques de <code>al pulsar</code> dentro de <code>si tiempo &gt; 0</code>. Así el botón solo suma puntos mientras queda tiempo.</li>
             </ol>
             <p class="mission-check"><strong>Comprueba.</strong> Juega una partida de 10 segundos: el reloj baja segundo a segundo, al llegar a cero escribe <code>¡Fin!</code> y las pulsaciones posteriores ya no suman puntos.</p>
           </div>
@@ -222,12 +259,12 @@
 
         <section id="codigo-referencia">
           <div class="section-header">
-            <h2 class="section-title">🔍 4. Pistas de Bloques</h2>
+            <h2 class="section-title">🔍 5. Pistas</h2>
             <p class="section-desc">Combina los bloques de Pantalla, Texto y Color, Variables y Lógica.</p>
           </div>
 
           <div class="step-card" id="pista-unir-linea">
-            <h3 class="step-title">Mostrar una etiqueta unida a una variable</h3>
+            <h3 class="step-title">Cómo mostrar «Puntos» junto al número</h3>
             <p class="step-explanation">Deja un espacio al final de <code>"Puntos: "</code> para que el número no quede pegado a los dos puntos.</p>
             <div class="cl-code" role="region" aria-label="Mostrar en Marcador línea 2 texto unir Puntos y variable puntos">
               <div class="cl-stack">
@@ -240,7 +277,7 @@
           </div>
 
           <div class="step-card" id="pista-reloj">
-            <h3 class="step-title">Esqueleto del reloj cada segundo</h3>
+            <h3 class="step-title">Cómo restar un segundo al reloj</h3>
             <p class="step-explanation">Completa tú qué debe ocurrir después de restar 1 segundo cuando aún queda tiempo frente a cuando llega a 0.</p>
             <div class="cl-code" role="region" aria-label="Evento cada 1000 ms comprobando si tiempo es mayor que 0">
               <div class="cl-stack">
@@ -261,7 +298,7 @@
 
         <section id="desafios-pro">
           <div class="section-header">
-            <h2 class="section-title">🚀 5. Desafíos Pro</h2>
+            <h2 class="section-title">🚀 6. Desafíos Pro</h2>
             <p class="section-desc">Mejora tu marcador digital:</p>
           </div>
 
@@ -279,7 +316,7 @@
 
         <section id="autoevaluacion">
           <div class="section-header">
-            <h2 class="section-title">📝 6. Test de Autocomprobación</h2>
+            <h2 class="section-title">📝 7. Test de comprensión</h2>
           </div>
 
           <div class="quiz-container">
@@ -295,7 +332,7 @@
             <div class="quiz-question">
               <h3 class="quiz-question-title">2. ¿Por qué preferimos «mostrar en línea» en lugar de «mostrar texto» para un marcador con reloj y puntos?</h3>
               <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="false" data-explanation="Ambos bloques tardan lo mismo.">Porque consume menos batería en el simulador</button>
+                <button type="button" class="quiz-option" data-correct="false" data-explanation="La diferencia está en qué líneas cambia cada bloque.">Porque consume menos batería en el simulador</button>
                 <button type="button" class="quiz-option" data-correct="true" data-explanation="«mostrar en línea» modifica solo esa fila sin borrar el contenido de las demás líneas.">Porque permite actualizar el tiempo en la línea 1 sin borrar los puntos de la línea 2</button>
               </div>
               <div class="quiz-feedback" role="status"></div>

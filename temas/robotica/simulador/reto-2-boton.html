@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reto 2: Pulsador e Interruptor (Botón + LED) | PIAR</title>
+  <title>Reto 2: Pulsador e Interruptor | PIAR</title>
   <link rel="stylesheet" href="../../../css/style.css">
   <link rel="stylesheet" href="../../../css/scratch-tutorial.css">
   <link rel="stylesheet" href="../../../css/circuit-tutorial.css">
@@ -43,12 +43,13 @@
       <aside class="tutorial-sidebar">
         <h2 class="sidebar-title">En este reto</h2>
         <ul class="toc-list">
-          <li><a href="#el-reto" class="toc-link">1. El Reto</a></li>
-          <li><a href="#conceptos-clave" class="toc-link">2. Pines y Conceptos</a></li>
-          <li><a href="#misiones-guiadas" class="toc-link">3. Misiones Paso a Paso</a></li>
-          <li><a href="#codigo-referencia" class="toc-link">4. Pistas de Bloques</a></li>
-          <li><a href="#desafios-pro" class="toc-link">5. Desafíos Pro</a></li>
-          <li><a href="#autoevaluacion" class="toc-link">6. Test de Comprensión</a></li>
+          <li><a href="#el-reto" class="toc-link">1. El reto</a></li>
+          <li><a href="#conceptos-clave" class="toc-link">2. Conceptos clave</a></li>
+          <li><a href="#circuito-electronico" class="toc-link">3. Circuito electrónico</a></li>
+          <li><a href="#misiones-guiadas" class="toc-link">4. Misiones</a></li>
+          <li><a href="#codigo-referencia" class="toc-link">5. Pistas</a></li>
+          <li><a href="#desafios-pro" class="toc-link">6. Desafíos Pro</a></li>
+          <li><a href="#autoevaluacion" class="toc-link">7. Test de comprensión</a></li>
         </ul>
         <div class="circuit-sidebar-cta">
           <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener" class="btn btn-scratch">🔌 Abrir Circuit Lab ↗</a>
@@ -61,16 +62,16 @@
             <span class="card-badge-top badge-robotics">Tema 1 · Reto 2 de 7</span>
             <span class="card-badge-top badge-scratch">Entradas digitales</span>
           </div>
-          <h1 class="tutorial-title">Reto 2: Pulsador e Interruptor (Botón + LED)</h1>
+          <h1 class="tutorial-title">Reto 2: Pulsador e Interruptor</h1>
           <p class="tutorial-lead">
-            Un robot no solo actúa: también escucha al exterior. Añadirás un botón asociado a una tecla de tu ordenador, organizarás las tierras con un <strong>Bus eléctrico</strong> y controlarás un LED de dos maneras: como timbre momentáneo y como interruptor de pared.
+            Cuando pulsas un botón, el robot recibe una señal. Tú decides qué hace con ella. ¿Quieres que la luz se apague al soltar el botón o que siga encendida hasta que vuelvas a pulsarlo?
           </p>
         </header>
 
         <section id="el-reto">
           <div class="section-header">
-            <h2 class="section-title">🎯 1. Objetivo del Reto</h2>
-            <p class="section-desc">Controlar un LED mediante un pulsador (haciendo clic sobre él o pulsando la tecla <code>A</code>), manteniendo el cableado limpio con un Bus de tierra.</p>
+            <h2 class="section-title">🎯 1. El reto</h2>
+            <p class="section-desc">Prueba los dos modos, linterna e interruptor. Haz clic en el botón o pulsa la tecla <code>A</code>.</p>
           </div>
 
           <div class="boton-preview" id="boton-preview">
@@ -90,107 +91,124 @@
             </div>
           </div>
 
-          <div class="lab-launch-card">
-            <div class="lab-launch-info">
-              <p class="lab-launch-title">Piezas que vas a utilizar en el simulador</p>
-              <p class="lab-launch-desc">En este reto estrenas dos herramientas clave para el resto del curso: el Botón con tecla asignada y el Bus eléctrico.</p>
-              <ul class="component-pills" role="list">
-                <li class="component-pill">🔘 1 Botón (tecla A)</li>
-                <li class="component-pill">💡 1 LED</li>
-                <li class="component-pill">➖ 1 Bus eléctrico</li>
-              </ul>
-            </div>
-            <div class="lab-launch-actions">
-              <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener" class="btn btn-primary">🔌 Abrir Simulador ↗</a>
-            </div>
-          </div>
         </section>
 
         <section id="conceptos-clave">
           <div class="section-header">
-            <h2 class="section-title">🧠 2. Pines y Conceptos Clave</h2>
-            <p class="section-desc">Tanto la placa ESP32-C3 como la RP2040-Zero tienen un único pin físico <code>GND</code>. En una protoboard real usamos carriles comunes para repartir la tierra sin amontonar cables.</p>
+            <h2 class="section-title">🧠 2. Conceptos clave</h2>
+            <p class="section-desc">El botón y la luz necesitan conectarse al pin <code>GND</code> de la placa. ¿Cómo puedes conectar los dos sin juntar los cables en el mismo sitio?</p>
           </div>
 
           <div class="step-card">
             <div class="step-card-header">
               <span class="step-number">A</span>
-              <h3 class="step-title">El Bus eléctrico: una regleta para compartir GND</h3>
+              <h3 class="step-title">Cómo compartir GND con un Bus eléctrico</h3>
             </div>
             <p class="step-explanation">
-              Cada fila horizontal (<strong>carril</strong>) de un <strong>Bus eléctrico</strong> une internamente todos sus agujeros, igual que las líneas laterales de una protoboard. Si conectas <strong>un agujero</strong> de esa fila al pin <code>GND</code> de la placa, todos los demás agujeros libres de esa misma fila pasan a ser tomas de <code>GND</code> (recuerda: máximo 1 cable por agujero individual del bus).
+              El <strong>Bus eléctrico</strong> es una pieza con filas de agujeros. Cada fila se llama <strong>carril</strong>. Los agujeros de un mismo carril están unidos por dentro. Conecta uno a <code>GND</code> y usa los demás para el botón y la luz. Pon un solo cable en cada agujero.
             </p>
-            <figure class="concept-figure">
-              <div tabindex="0" role="region" aria-labelledby="tabla-pines-boton" class="table-wrapper">
-                <table class="concept-table">
-                  <caption id="tabla-pines-boton">Cableado limpio con Bus GND (1 carril)</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Componente</th>
-                      <th scope="col">Pin origen</th>
-                      <th scope="col">Destino</th>
-                      <th scope="col">Qué hace</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Bus GND</th>
-                      <td>Agujero 1 (fila 1)</td>
-                      <td><span class="pin-badge pin-gnd">GND</span> de la placa</td>
-                      <td>Alimenta toda esa fila del bus con tierra</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Botón A</th>
-                      <td><code>SIG</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 5</span> (pin <code>5</code>)</td>
-                      <td>Avisa a la placa cuando se pulsa</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Botón A</th>
-                      <td><code>GND</code></td>
-                      <td><span class="pin-badge pin-bus">Bus GND · Agujero 2</span></td>
-                      <td>Cierra el circuito del pulsador</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Luz</th>
-                      <td><code>SIG</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 1</span> (pin <code>1</code>)</td>
-                      <td>Enciende o apaga el LED</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Luz</th>
-                      <td><code>GND</code></td>
-                      <td><span class="pin-badge pin-bus">Bus GND · Agujero 3</span></td>
-                      <td>Cierra el circuito del LED</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </figure>
           </div>
 
           <div class="step-card">
             <div class="step-card-header">
               <span class="step-number">B</span>
-              <h3 class="step-title">Asociar una tecla y elegir el evento adecuado</h3>
+              <h3 class="step-title">Cómo usar la tecla A</h3>
             </div>
             <p class="step-explanation">
-              Al seleccionar un botón con la simulación detenida, verás en la barra superior el campo <code>Tecla</code>. Haz clic en ese recuadro y pulsa <code>A</code> en tu teclado: aparecerá grabada encima del botón y podrás accionarlo sin usar el ratón cuando estemos en <em>Grand Piano</em>.
+              Para usar el teclado, detén la simulación y selecciona el botón. Haz clic en el recuadro <code>Tecla</code> de la barra superior y pulsa <code>A</code>. Verás la letra encima del botón.
             </p>
             <figure class="concept-figure">
-              <figcaption>Diferencia entre timbre momentáneo e interruptor con memoria</figcaption>
+              <figcaption>¿Qué pasa cuando sueltas el botón?</figcaption>
               <ol class="concept-flow" role="list">
-                <li><strong>Timbre (linterna)</strong><code>al pulsar</code> enciende y <code>al soltar</code> apaga.</li>
-                <li><strong>Interruptor</strong><code>al pulsar</code> ejecuta <code>alternar</code>: cambia al estado opuesto y lo recuerda.</li>
+                <li><strong>Linterna</strong><code>al pulsar</code> enciende y <code>al soltar</code> apaga.</li>
+                <li><strong>Interruptor</strong>El bloque <code>alternar</code> enciende la luz si está apagada y la apaga si está encendida.</li>
               </ol>
             </figure>
           </div>
         </section>
 
+        <section id="circuito-electronico">
+          <div class="section-header">
+            <h2 class="section-title">🔌 3. Circuito electrónico</h2>
+          </div>
+          <h3 class="step-title">¿Qué piezas necesitas y para qué sirven?</h3>
+          <dl class="circuit-parts">
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/esp32.svg" alt=""> o <img src="../../../assets/img/circuit-lab/rp2040.svg" alt=""></span>
+                <span class="part-count">1</span> placa
+              </dt>
+              <dd>Elige la ESP32-C3 o la RP2040-Zero. La placa ejecuta tu programa y controla las piezas.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/button.svg" alt=""></span>
+                <span class="part-count">1</span> botón
+              </dt>
+              <dd>Envía una señal a la placa cuando lo pulsas. Puedes usar la tecla A.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/led.svg" alt=""></span>
+                <span class="part-count">1</span> luz LED
+              </dt>
+              <dd>Se enciende y se apaga según el modo que elijas, linterna o interruptor.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/bus.svg" alt=""></span>
+                <span class="part-count">1</span> bus GND de 4 agujeros
+              </dt>
+              <dd>Permite conectar el botón y la luz al mismo pin GND de la placa.</dd>
+            </div>
+          </dl>
+          <div tabindex="0" role="region" aria-labelledby="tabla-pines-boton" class="table-wrapper">
+            <table class="concept-table">
+              <caption id="tabla-pines-boton">Cableado limpio con Bus GND (1 carril)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Componente</th>
+                  <th scope="col">Pin</th>
+                  <th scope="col">Destino</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="1">Bus GND</th>
+                  <td><code>Agujero 1</code></td>
+                  <td><span class="pin-badge pin-gnd">GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Botón A</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 5</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 2</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Luz</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 1</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 3</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         <section id="misiones-guiadas">
           <div class="section-header">
-            <h2 class="section-title">🛠️ 3. Misiones Paso a Paso</h2>
-            <p class="section-desc">Monta primero el circuito con el bus y después experimenta los dos comportamientos.</p>
+            <h2 class="section-title">🛠️ 4. Misiones</h2>
+            <p class="section-desc">Monta primero el circuito con el bus y después prueba los dos modos.</p>
           </div>
 
           <div class="step-card">
@@ -214,10 +232,10 @@
               <h3 class="step-title">Modo linterna: brilla solo mientras mantienes pulsado</h3>
             </div>
             <ol class="step-explanation mission-steps">
-              <li>En la categoría <strong>Botones</strong>, saca los dos sombreros <a href="#pista-eventos-boton">al pulsar y al soltar</a> seleccionando <code>Botón A</code>.</li>
+              <li>En la categoría <strong>Botones</strong>, saca los dos bloques <a href="#pista-eventos-boton">al pulsar y al soltar</a> seleccionando <code>Botón A</code>.</li>
               <li>Haz que al pulsar se encienda <code>Luz</code> y al soltar se apague <code>Luz</code>. Añade también un apagado inicial en <code>al iniciar</code>.</li>
             </ol>
-            <p class="mission-check"><strong>Comprueba.</strong> Pulsa <code>▶ Ejecutar</code> y mantén presionada la tecla <code>A</code> (o el ratón sobre el botón): el LED brilla mientras sostienes y se apaga en cuanto sueltas.</p>
+            <p class="mission-check"><strong>Comprueba.</strong> Pulsa <code>▶ Ejecutar</code>. Mantén pulsada la tecla <code>A</code>. La luz debe encenderse y apagarse en cuanto sueltes la tecla.</p>
           </div>
 
           <div class="step-card">
@@ -235,13 +253,13 @@
 
         <section id="codigo-referencia">
           <div class="section-header">
-            <h2 class="section-title">🔍 4. Pistas de Bloques</h2>
-            <p class="section-desc">Fíjate en la diferencia entre reaccionar a dos eventos o alternar el estado en uno solo.</p>
+            <h2 class="section-title">🔍 5. Pistas</h2>
+            <p class="section-desc">En el modo linterna importa cuándo pulsas y cuándo sueltas. En el modo interruptor solo importa cuándo pulsas.</p>
           </div>
 
           <div class="step-card" id="pista-eventos-boton">
-            <h3 class="step-title">Eventos de pulsación y liberación</h3>
-            <p class="step-explanation">Ambos sombreros están en la categoría rosa <strong>Botones</strong>.</p>
+            <h3 class="step-title">Al pulsar y al soltar</h3>
+            <p class="step-explanation">Ambos bloques están en la categoría rosa <strong>Botones</strong>.</p>
             <div class="cl-code" role="region" aria-label="Bloques al pulsar y al soltar Botón A">
               <div class="cl-stack">
                 <div class="cl-block cl-hat cl-button">al pulsar <span class="cl-drop">Botón A</span></div>
@@ -255,7 +273,7 @@
           </div>
 
           <div class="step-card" id="pista-alternar">
-            <h3 class="step-title">Alternar estado con un clic</h3>
+            <h3 class="step-title">Un clic enciende y el siguiente apaga</h3>
             <p class="step-explanation">Si estaba apagado pasa a encendido; si estaba encendido pasa a apagado.</p>
             <div class="cl-code" role="region" aria-label="Bloque al pulsar Botón A con alternar Luz">
               <div class="cl-stack">
@@ -268,7 +286,7 @@
 
         <section id="desafios-pro">
           <div class="section-header">
-            <h2 class="section-title">🚀 5. Desafíos Pro</h2>
+            <h2 class="section-title">🚀 6. Desafíos Pro</h2>
             <p class="section-desc">Amplía tu circuito con un segundo botón:</p>
           </div>
 
@@ -286,15 +304,15 @@
 
         <section id="autoevaluacion">
           <div class="section-header">
-            <h2 class="section-title">📝 6. Test de Autocomprobación</h2>
+            <h2 class="section-title">📝 7. Test de comprensión</h2>
           </div>
 
           <div class="quiz-container">
             <div class="quiz-question">
               <h3 class="quiz-question-title">1. En un Bus eléctrico de 2 carriles, conectas GND de la placa al carril superior y el botón al carril inferior. ¿Funcionará el botón?</h3>
               <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="false" data-explanation="Cada carril horizontal es independiente de los demás, salvo que los puentees con un cable.">Sí, todos los agujeros del bus están unidos entre sí</button>
-                <button type="button" class="quiz-option" data-correct="true" data-explanation="Solo los agujeros de una misma fila (carril) están conectados internamente, igual que en una protoboard.">No, porque cada carril horizontal es independiente</button>
+                <button type="button" class="quiz-option" data-correct="false" data-explanation="Cada carril horizontal es independiente de los demás, a menos que los unas con un cable.">Sí, todos los agujeros del bus están unidos entre sí</button>
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="Solo los agujeros de una misma fila (carril) están unidos por dentro.">No, porque cada carril horizontal es independiente</button>
               </div>
               <div class="quiz-feedback" role="status"></div>
             </div>
@@ -302,7 +320,7 @@
             <div class="quiz-question">
               <h3 class="quiz-question-title">2. ¿Cómo consigues que un botón del simulador responda a la tecla A del ordenador?</h3>
               <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="true" data-explanation="El campo Tecla de la barra de propiedades vincula la tecla física con ese pulsador del circuito.">Seleccionando el botón (en modo detenido) y pulsando A en el campo «Tecla»</button>
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="En el recuadro «Tecla» eliges qué tecla del ordenador activa el botón.">Seleccionando el botón (en modo detenido) y pulsando A en el campo «Tecla»</button>
                 <button type="button" class="quiz-option" data-correct="false" data-explanation="El nombre sirve para identificarlo en los bloques, pero la tecla física se asigna en el campo «Tecla».">Basta con ponerle de nombre «A»</button>
               </div>
               <div class="quiz-feedback" role="status"></div>

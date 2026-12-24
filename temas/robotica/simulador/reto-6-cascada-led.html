@@ -42,12 +42,13 @@
       <aside class="tutorial-sidebar">
         <h2 class="sidebar-title">En este reto</h2>
         <ul class="toc-list">
-          <li><a href="#el-reto" class="toc-link">1. El Reto</a></li>
-          <li><a href="#conceptos-clave" class="toc-link">2. Pines y Conceptos</a></li>
-          <li><a href="#misiones-guiadas" class="toc-link">3. Misiones Paso a Paso</a></li>
-          <li><a href="#codigo-referencia" class="toc-link">4. Pistas de Bloques</a></li>
-          <li><a href="#desafios-pro" class="toc-link">5. Desafíos Pro</a></li>
-          <li><a href="#autoevaluacion" class="toc-link">6. Test de Comprensión</a></li>
+          <li><a href="#el-reto" class="toc-link">1. El reto</a></li>
+          <li><a href="#conceptos-clave" class="toc-link">2. Conceptos clave</a></li>
+          <li><a href="#circuito-electronico" class="toc-link">3. Circuito electrónico</a></li>
+          <li><a href="#misiones-guiadas" class="toc-link">4. Misiones</a></li>
+          <li><a href="#codigo-referencia" class="toc-link">5. Pistas</a></li>
+          <li><a href="#desafios-pro" class="toc-link">6. Desafíos Pro</a></li>
+          <li><a href="#autoevaluacion" class="toc-link">7. Test de comprensión</a></li>
         </ul>
         <div class="circuit-sidebar-cta">
           <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener" class="btn btn-scratch">🔌 Abrir Circuit Lab ↗</a>
@@ -62,34 +63,23 @@
           </div>
           <h1 class="tutorial-title">Reto 6: Cascada de 3 Tiras LED</h1>
           <p class="tutorial-lead">
-            En los juegos musicales las notas van bajando desde arriba hacia las teclas del jugador. Aprenderás a <strong>encadenar tres tiras LED en serie</strong> gastando un solo pin de la placa y descubrirás el truco imprescindible para que las luces desciendan de fila en fila sin sobrescribirse.
+            ¿Cómo consigues que una luz parezca bajar sin mover la tira? Coloca <strong>tres tiras LED</strong> una debajo de otra. Enciende la luz de la misma columna en la fila de abajo.
           </p>
         </header>
 
         <section id="el-reto">
           <div class="section-header">
-            <h2 class="section-title">🎯 1. Objetivo del Reto</h2>
-            <p class="section-desc">Colocar <code>Fila 1</code> (arriba), <code>Fila 2</code> (centro) y <code>Fila 3</code> (abajo) encadenadas en serie y lograr que, cada vez que pulses un botón, todas las luces bajen un piso y aparezca una nota nueva arriba.</p>
+            <h2 class="section-title">🎯 1. El reto</h2>
+            <p class="section-desc">Pulsa la barra espaciadora. Las luces bajan una fila, la de abajo desaparece y arriba aparece una nueva.</p>
           </div>
 
-          <div class="lab-launch-card">
-            <div class="lab-launch-info">
-              <p class="lab-launch-title">Piezas que vas a utilizar en el simulador</p>
-              <p class="lab-launch-desc">Coloca las tres tiras alineadas verticalmente: <code>Fila 1</code> arriba, <code>Fila 2</code> en el medio y <code>Fila 3</code> abajo.</p>
-              <ul class="component-pills" role="list">
-                <li class="component-pill">🌈 3 Tiras LED de 4 LEDs</li>
-                <li class="component-pill">🔘 1 Botón (tecla Espacio)</li>
-              </ul>
-            </div>
-            <div class="lab-launch-actions">
-              <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener" class="btn btn-primary">🔌 Abrir Simulador ↗</a>
-            </div>
-          </div>
+          <div class="circuit-demo" data-demo="cascada"></div>
+
         </section>
 
         <section id="conceptos-clave">
           <div class="section-header">
-            <h2 class="section-title">🧠 2. Pines y Conceptos Clave</h2>
+            <h2 class="section-title">🧠 2. Conceptos clave</h2>
             <p class="section-desc">Presta atención tanto al cableado en cadena como al orden en que copias las posiciones en tu código.</p>
           </div>
 
@@ -99,44 +89,8 @@
               <h3 class="step-title">Conexión en serie (cascada DOUT → DIN)</h3>
             </div>
             <p class="step-explanation">
-              Solo <code>Fila 1</code> se conecta directamente a la placa. Sus tres pines derechos de salida (<code>DOUT</code>, <code>VCC</code> y <code>GND</code>) pasan los datos y la corriente a los tres pines izquierdos de <code>Fila 2</code>, y los derechos de <code>Fila 2</code> alimentan a los izquierdos de <code>Fila 3</code>.
+              Conecta <code>Fila 1</code> a la placa. Une las salidas de su lado derecho con las entradas del lado izquierdo de <code>Fila 2</code>. Haz lo mismo entre <code>Fila 2</code> y <code>Fila 3</code>.
             </p>
-            <figure class="concept-figure">
-              <div tabindex="0" role="region" aria-labelledby="tabla-pines-cascada" class="table-wrapper">
-                <table class="concept-table">
-                  <caption id="tabla-pines-cascada">Cableado en cascada de las 3 tiras</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Componente</th>
-                      <th scope="col">Entrada (izquierda)</th>
-                      <th scope="col">Se conecta desde…</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Fila 1 (arriba)</th>
-                      <td><code>DIN</code> · <code>VCC</code> · <code>GND</code></td>
-                      <td>Placa: <span class="pin-badge pin-gpio">GPIO 4</span> · <span class="pin-badge pin-5v">5V</span> · <span class="pin-badge pin-gnd">GND</span></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Fila 2 (centro)</th>
-                      <td><code>DIN</code> · <code>VCC</code> · <code>GND</code></td>
-                      <td>Derecha de <strong>Fila 1</strong>: <span class="pin-badge pin-cascade">DOUT</span> · <span class="pin-badge pin-5v">VCC</span> · <span class="pin-badge pin-gnd">GND</span></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Fila 3 (abajo)</th>
-                      <td><code>DIN</code> · <code>VCC</code> · <code>GND</code></td>
-                      <td>Derecha de <strong>Fila 2</strong>: <span class="pin-badge pin-cascade">DOUT</span> · <span class="pin-badge pin-5v">VCC</span> · <span class="pin-badge pin-gnd">GND</span></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Botón Avanzar</th>
-                      <td><code>SIG</code> · <code>GND</code></td>
-                      <td>Placa: <span class="pin-badge pin-gpio">GPIO 5</span> · <span class="pin-badge pin-gnd">GND</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </figure>
           </div>
 
           <div class="step-card">
@@ -145,7 +99,7 @@
               <h3 class="step-title">¿Por qué hay que actualizar de abajo hacia arriba?</h3>
             </div>
             <p class="step-explanation">
-              Imagina que al principio brillan las posiciones <code>Fila 1 = 4</code>, <code>Fila 2 = 1</code> y <code>Fila 3 = 3</code>. El bloque <code>posición del LED encendido en ...</code> nos dice en qué columna brilla una tira. Si copias primero de <code>Fila 1</code> a <code>Fila 2</code>, pierdes el <code>1</code> que había en <code>Fila 2</code> antes de pasarlo a <code>Fila 3</code>. En cambio, moviendo <strong>de abajo arriba</strong> nada se pisa:
+              Imagina que arriba brilla la luz 4, en el centro la 1 y abajo la 3. Si primero copias el 4 en el centro, pierdes el 1 que tenía que bajar. Por eso debes empezar <strong>por la fila de abajo</strong>. Usa el bloque <code>posición del LED encendido en ...</code> para saber qué número copiar.
             </p>
             <figure class="concept-figure">
               <figcaption>Los tres pasos en el orden correcto</figcaption>
@@ -158,9 +112,108 @@
           </div>
         </section>
 
+        <section id="circuito-electronico">
+          <div class="section-header">
+            <h2 class="section-title">🔌 3. Circuito electrónico</h2>
+          </div>
+          <h3 class="step-title">¿Qué piezas necesitas y para qué sirven?</h3>
+          <dl class="circuit-parts">
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/esp32.svg" alt=""> o <img src="../../../assets/img/circuit-lab/rp2040.svg" alt=""></span>
+                <span class="part-count">1</span> placa
+              </dt>
+              <dd>Elige la ESP32-C3 o la RP2040-Zero. La placa ejecuta tu programa y controla las piezas.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/strip.svg" alt=""></span>
+                <span class="part-count">3</span> tiras de 4 luces LED
+              </dt>
+              <dd>Cada tira forma una fila. Coloca una arriba, otra en el centro y otra abajo para que las luces parezcan caer.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/button.svg" alt=""></span>
+                <span class="part-count">1</span> botón
+              </dt>
+              <dd>Hace que las luces bajen una fila cada vez que lo pulsas. Puedes usar la barra espaciadora.</dd>
+            </div>
+          </dl>
+          <p>Une las salidas de la derecha de cada tira con las entradas de la izquierda de la siguiente. Deja libres las salidas de la última tira.</p>
+          <div tabindex="0" role="region" aria-labelledby="tabla-pines-cascada" class="table-wrapper">
+            <table class="concept-table">
+              <caption id="tabla-pines-cascada">Cableado en cascada de las 3 tiras</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Componente</th>
+                  <th scope="col">Pin</th>
+                  <th scope="col">Destino</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Fila 1 (arriba)</th>
+                  <td><code>DIN</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 4</span></td>
+                </tr>
+                <tr>
+                  <td><code>VCC</code></td>
+                  <td><span class="pin-badge pin-5v">5V</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-gnd">GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Fila 2 (centro)</th>
+                  <td><code>DIN</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 1 · DOUT</span></td>
+                </tr>
+                <tr>
+                  <td><code>VCC</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 1 · VCC</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 1 · GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Fila 3 (abajo)</th>
+                  <td><code>DIN</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 2 · DOUT</span></td>
+                </tr>
+                <tr>
+                  <td><code>VCC</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 2 · VCC</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 2 · GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Botón Avanzar</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 5</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-gnd">GND</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         <section id="misiones-guiadas">
           <div class="section-header">
-            <h2 class="section-title">🛠️ 3. Misiones Paso a Paso</h2>
+            <h2 class="section-title">🛠️ 4. Misiones</h2>
             <p class="section-desc">Este circuito de 3 filas es exactamente la pantalla de juego de Grand Piano.</p>
           </div>
 
@@ -180,7 +233,7 @@
           <div class="step-card">
             <div class="step-card-header">
               <span class="step-number">2</span>
-              <h3 class="step-title">Genera las tres primeras notas al iniciar</h3>
+              <h3 class="step-title">Enciende una luz en cada fila al empezar</h3>
             </div>
             <ol class="step-explanation mission-steps">
               <li>En <code>al iniciar</code>, coloca tres bloques <code>encender un solo LED</code> (uno para <code>Fila 1</code>, otro para <code>Fila 2</code> y otro para <code>Fila 3</code>).</li>
@@ -196,7 +249,7 @@
             </div>
             <ol class="step-explanation mission-steps">
               <li>Añade un <strong>Botón</strong> llamado <code>Avanzar</code> (tecla <code>Espacio</code>) conectado al pin <code>5</code> y a <code>GND</code>.</li>
-              <li>En <code>al pulsar Avanzar</code>, programa los tres pasos en orden estricto de abajo arriba usando la <a href="#pista-copiar-fila">pieza de lectura de posición</a>: primero <code>Fila 3</code> lee a <code>Fila 2</code>, después <code>Fila 2</code> lee a <code>Fila 1</code> y finalmente <code>Fila 1</code> elige <code>azar entre 1 y 4</code>.</li>
+              <li>En <code>al pulsar Avanzar</code>, usa el <a href="#pista-copiar-fila">bloque que lee la posición</a>. Primero copia la posición de <code>Fila 2</code> en <code>Fila 3</code>. Luego copia la de <code>Fila 1</code> en <code>Fila 2</code>. Por último, elige <code>azar entre 1 y 4</code> para <code>Fila 1</code>.</li>
             </ol>
             <p class="mission-check"><strong>Comprueba.</strong> Fíjate en qué columna está encendida en <code>Fila 1</code> (arriba). Pulsa <code>Espacio</code> una vez: esa luz debe aparecer en la misma columna de <code>Fila 2</code>. Pulsa otra vez: debe llegar intacta a <code>Fila 3</code>.</p>
           </div>
@@ -204,7 +257,7 @@
 
         <section id="codigo-referencia">
           <div class="section-header">
-            <h2 class="section-title">🔍 4. Pistas de Bloques</h2>
+            <h2 class="section-title">🔍 5. Pistas</h2>
             <p class="section-desc">Aquí tienes cómo se copia un escalón; construye tú los otros dos bloques debajo en el orden correcto.</p>
           </div>
 
@@ -225,7 +278,7 @@
 
         <section id="desafios-pro">
           <div class="section-header">
-            <h2 class="section-title">🚀 5. Desafíos Pro</h2>
+            <h2 class="section-title">🚀 6. Desafíos Pro</h2>
             <p class="section-desc">Pon a prueba tu cascada antes del gran reto final:</p>
           </div>
 
@@ -236,22 +289,22 @@
             </div>
             <div class="card">
               <h3 class="card-title">Semáforo por altura</h3>
-              <p class="card-text">Haz que <code>Fila 1</code> pinte sus notas en azul, <code>Fila 2</code> en ámbar y <code>Fila 3</code> (la fila de impacto) en verde brillante.</p>
+              <p class="card-text">Haz que <code>Fila 1</code> pinte sus notas en azul, <code>Fila 2</code> en ámbar y <code>Fila 3</code> (la fila de abajo) en verde brillante.</p>
             </div>
           </div>
         </section>
 
         <section id="autoevaluacion">
           <div class="section-header">
-            <h2 class="section-title">📝 6. Test de Autocomprobación</h2>
+            <h2 class="section-title">📝 7. Test de comprensión</h2>
           </div>
 
           <div class="quiz-container">
             <div class="quiz-question">
               <h3 class="quiz-question-title">1. Si programas por error primero «Fila 2 copia a Fila 1» y después «Fila 3 copia a Fila 2», ¿qué verás al pulsar el botón?</h3>
               <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="true" data-explanation="Al sobrescribir primero Fila 2 con el valor de Fila 1, Fila 3 acaba copiando ese mismo valor y se pierde el que había en Fila 2.">Fila 2 y Fila 3 acaban mostrando siempre la misma columna, perdiéndose el escalón intermedio</button>
-                <button type="button" class="quiz-option" data-correct="false" data-explanation="Las luces no suben; simplemente se pisa el dato intermedio.">Las luces suben hacia arriba en vez de bajar</button>
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="Al sobrescribir primero Fila 2 con el valor de Fila 1, Fila 3 acaba copiando ese mismo valor y se pierde el que había en Fila 2.">En las filas 2 y 3 se enciende la misma columna</button>
+                <button type="button" class="quiz-option" data-correct="false" data-explanation="Al cambiar primero la fila del centro, pierdes el número que debías copiar abajo.">Las luces suben hacia arriba en vez de bajar</button>
               </div>
               <div class="quiz-feedback" role="status"></div>
             </div>
@@ -260,7 +313,7 @@
               <h3 class="quiz-question-title">2. Al conectar tres tiras LED en cascada (DOUT → DIN), ¿cuántos pines GPIO de la placa necesitas en total para las tres tiras?</h3>
               <div class="quiz-options">
                 <button type="button" class="quiz-option" data-correct="false" data-explanation="Solo la primera tira se conecta al GPIO de la placa; las demás reciben señal por DOUT → DIN.">Tres pines GPIO (uno por tira)</button>
-                <button type="button" class="quiz-option" data-correct="true" data-explanation="Esa es la gran ventaja de encadenar tiras direccionables: un solo GPIO gobierna toda la cadena.">Un único pin GPIO (conectado al DIN de la primera tira)</button>
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="La primera tira pasa los datos a la segunda y la segunda a la tercera. Por eso basta un GPIO.">Un único pin GPIO (conectado al DIN de la primera tira)</button>
               </div>
               <div class="quiz-feedback" role="status"></div>
             </div>
@@ -304,5 +357,6 @@
   </footer>
 
   <script src="../../../js/main.js"></script>
+  <script src="../../../js/circuit-demo.js"></script>
 </body>
 </html>

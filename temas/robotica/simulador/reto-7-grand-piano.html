@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reto 7: Grand Piano (Proyecto Final) | PIAR</title>
+  <title>Reto 7: Grand Piano | PIAR</title>
   <link rel="stylesheet" href="../../../css/style.css">
   <link rel="stylesheet" href="../../../css/scratch-tutorial.css">
   <link rel="stylesheet" href="../../../css/circuit-tutorial.css">
@@ -42,12 +42,13 @@
       <aside class="tutorial-sidebar">
         <h2 class="sidebar-title">En este proyecto</h2>
         <ul class="toc-list">
-          <li><a href="#el-reto" class="toc-link">1. El Juego</a></li>
-          <li><a href="#conceptos-clave" class="toc-link">2. Arquitectura y Pines</a></li>
-          <li><a href="#misiones-guiadas" class="toc-link">3. Misiones Paso a Paso</a></li>
-          <li><a href="#codigo-referencia" class="toc-link">4. Pistas Estructurales</a></li>
-          <li><a href="#desafios-pro" class="toc-link">5. Desafíos Pro</a></li>
-          <li><a href="#autoevaluacion" class="toc-link">6. Test de Comprensión</a></li>
+          <li><a href="#el-reto" class="toc-link">1. El reto</a></li>
+          <li><a href="#conceptos-clave" class="toc-link">2. Conceptos clave</a></li>
+          <li><a href="#circuito-electronico" class="toc-link">3. Circuito electrónico</a></li>
+          <li><a href="#misiones-guiadas" class="toc-link">4. Misiones</a></li>
+          <li><a href="#codigo-referencia" class="toc-link">5. Pistas</a></li>
+          <li><a href="#desafios-pro" class="toc-link">6. Desafíos Pro</a></li>
+          <li><a href="#autoevaluacion" class="toc-link">7. Test de comprensión</a></li>
         </ul>
         <div class="circuit-sidebar-cta">
           <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener" class="btn btn-scratch">🔌 Abrir Circuit Lab ↗</a>
@@ -62,13 +63,13 @@
           </div>
           <h1 class="tutorial-title">Reto 7: Grand Piano</h1>
           <p class="tutorial-lead">
-            Ha llegado el momento de unir todas las piezas de los retos anteriores en una verdadera máquina recreativa electrónica. Construirás desde cero el circuito y los bloques de <strong>Grand Piano</strong>: tres filas de luces que caen hacia cuatro teclas musicales contrarreloj.
+            Ya sabes encender luces, tocar notas y contar puntos. Ahora vas a juntar esas tres cosas para crear tu propio juego musical, <strong>Grand Piano</strong>.
           </p>
         </header>
 
         <section id="el-reto">
           <div class="section-header">
-            <h2 class="section-title">🎹 1. Reglas del Juego</h2>
+            <h2 class="section-title">🎹 1. El reto</h2>
             <p class="section-desc">Tienes 15 segundos para tocar tantas notas de la fila inferior como seas capaz sin equivocarte de tecla.</p>
           </div>
 
@@ -78,41 +79,27 @@
               <p><strong>Cómo funciona una partida de Grand Piano:</strong></p>
               <ol class="mission-steps" style="margin-top: 0.45rem;">
                 <li>Al arrancar, aparece un LED encendido al azar en <code>Fila 1</code>, otro en <code>Fila 2</code> y otro en <code>Fila 3</code> (la fila inferior, justo encima de los botones).</li>
-                <li>Debes pulsar la tecla (<code>A</code>, <code>S</code>, <code>D</code> o <code>F</code>) que coincide con el LED encendido de <strong><code>Fila 3</code></strong>: sumas <code>1</code> punto, suena su nota (<code>Do</code>, <code>Re</code>, <code>Mi</code> o <code>Fa</code>) y toda la cascada baja un escalón.</li>
-                <li>Si pulsas una columna apagada en <code>Fila 3</code>, suena un error (<code>Do grave</code>) y sufres una penalización de espera de <code>800 ms</code> sin avanzar las luces.</li>
+                <li>Mira la luz de <code>Fila 3</code>. Pulsa la tecla que está justo debajo (<code>A</code>, <code>S</code>, <code>D</code> o <code>F</code>). Si aciertas, sumas un punto, suena una nota y las luces bajan una fila.</li>
+                <li>Si fallas, suena un <code>Do grave</code> y las luces se quedan en su sitio. Espera <code>800 ms</code> antes de volver a intentarlo. El reloj sigue contando.</li>
                 <li>Cuando el reloj de <code>15</code> segundos llega a <code>0</code>, la pantalla muestra <code>¡Fin!</code>, se apagan las tres tiras y las teclas dejan de puntuar.</li>
               </ol>
             </div>
           </div>
 
-          <div class="lab-launch-card">
-            <div class="lab-launch-info">
-              <p class="lab-launch-title">Tu reto: constrúyelo en un lienzo limpio</p>
-              <p class="lab-launch-desc">Puedes probar cómo se siente una partida real en «Cargar ejemplo» si tienes curiosidad, pero para superar el reto pulsa <strong>Nuevo</strong> y móntalo paso a paso con tus propias manos. Al acabar, guárdalo con <strong>Descargar</strong>.</p>
-              <ul class="component-pills" role="list">
-                <li class="component-pill">🌈 3 Tiras LED (Fila 1, 2 y 3)</li>
-                <li class="component-pill">🔘 4 Botones (A, S, D, F)</li>
-                <li class="component-pill">📟 Pantalla Marcador</li>
-                <li class="component-pill">🔊 Buzzer Sonido</li>
-                <li class="component-pill">➖ Bus GND</li>
-              </ul>
-            </div>
-            <div class="lab-launch-actions">
-              <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener" class="btn btn-primary">🔌 Abrir Simulador ↗</a>
-            </div>
-          </div>
+          <div class="circuit-demo" data-demo="piano"></div>
+
         </section>
 
         <section id="conceptos-clave">
           <div class="section-header">
-            <h2 class="section-title">🧠 2. Arquitectura y Mapa de Pines</h2>
-            <p class="section-desc">Nada en este proyecto es desconocido: ya has construido cada subsistema por separado.</p>
+            <h2 class="section-title">🧠 2. Conceptos clave</h2>
+            <p class="section-desc">Fíjate en el dibujo. Cada botón está debajo de una columna de luces.</p>
           </div>
 
           <div class="step-card">
             <div class="step-card-header">
               <span class="step-number">A</span>
-              <h3 class="step-title">Disposición visual de filas y columnas</h3>
+              <h3 class="step-title">¿Qué tecla corresponde a cada luz?</h3>
             </div>
             <p class="step-explanation">
               Observa cómo encajan las tres tiras y los cuatro botones. Las notas nacen en <code>Fila 1</code>, pasan por <code>Fila 2</code> y solo se tocan cuando aterrizan en <strong><code>Fila 3</code></strong>:
@@ -173,73 +160,206 @@
             </figure>
           </div>
 
-          <div class="step-card">
-            <div class="step-card-header">
-              <span class="step-number">B</span>
-              <h3 class="step-title">Tabla completa de cableado</h3>
-            </div>
-            <p class="step-explanation">
-              Todos estos pines existen tanto en <strong>ESP32-C3</strong> como en <strong>RP2040-Zero</strong>. Puedes llevar las tierras al <code>GND</code> de la placa o repartirlas ordenadamente usando los agujeros libres del <code>Bus GND</code>.
-            </p>
-            <figure class="concept-figure">
-              <div tabindex="0" role="region" aria-labelledby="tabla-pines-grand-piano" class="table-wrapper">
-                <table class="concept-table">
-                  <caption id="tabla-pines-grand-piano">Conexiones recomendadas para Grand Piano</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Componente</th>
-                      <th scope="col">Pines</th>
-                      <th scope="col">Destino</th>
-                      <th scope="col">Visto en…</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Bus GND (6 pines)</th>
-                      <td>Agujero 1</td>
-                      <td><span class="pin-badge pin-gnd">GND</span> de la placa</td>
-                      <td><a href="reto-2-boton.html">Reto 2</a></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Sonido (Buzzer)</th>
-                      <td><code>SIG</code> · <code>VCC</code> · <code>GND</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 2</span> · <span class="pin-badge pin-5v">5V</span> · <span class="pin-badge pin-gnd">GND</span></td>
-                      <td><a href="reto-3-buzzer.html">Reto 3</a></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Marcador (Pantalla)</th>
-                      <td><code>SDA</code> · <code>SCL</code> · <code>VCC</code> · <code>GND</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 3</span> · <span class="pin-badge pin-gpio">GPIO 9</span> · <span class="pin-badge pin-3v">3V / 3V3</span> · <span class="pin-badge pin-gnd">GND</span></td>
-                      <td><a href="reto-4-pantalla.html">Reto 4</a></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Fila 1 (arriba)</th>
-                      <td><code>DIN</code> · <code>VCC</code> · <code>GND</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 4</span> · <span class="pin-badge pin-5v">5V</span> · <span class="pin-badge pin-gnd">GND</span></td>
-                      <td><a href="reto-5-tira-led.html">Reto 5</a></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Fila 2 y Fila 3</th>
-                      <td><code>DIN</code> · <code>VCC</code> · <code>GND</code> (izq.)</td>
-                      <td>En cascada desde <span class="pin-badge pin-cascade">DOUT · VCC · GND</span> (der.) de la fila anterior</td>
-                      <td><a href="reto-6-cascada-led.html">Reto 6</a></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Botones A, S, D, F</th>
-                      <td><code>SIG</code> · <code>GND</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 5, 6, 7, 8</span> · <span class="pin-badge pin-bus">Bus GND (agujeros 2 a 5)</span></td>
-                      <td><a href="reto-3-buzzer.html">Reto 3</a></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </figure>
+        </section>
+
+        <section id="circuito-electronico">
+          <div class="section-header">
+            <h2 class="section-title">🔌 3. Circuito electrónico</h2>
           </div>
+          <h3 class="step-title">¿Qué piezas necesitas y para qué sirven?</h3>
+          <dl class="circuit-parts">
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/esp32.svg" alt=""> o <img src="../../../assets/img/circuit-lab/rp2040.svg" alt=""></span>
+                <span class="part-count">1</span> placa
+              </dt>
+              <dd>Elige la ESP32-C3 o la RP2040-Zero. La placa ejecuta tu programa y controla las piezas.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/strip.svg" alt=""></span>
+                <span class="part-count">3</span> tiras de 4 luces LED
+              </dt>
+              <dd>Las dos filas de arriba te enseñan las próximas notas. La fila de abajo indica qué tecla debes pulsar ahora.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/button.svg" alt=""></span>
+                <span class="part-count">4</span> botones
+              </dt>
+              <dd>Coloca uno debajo de cada columna. Usa las teclas A, S, D y F para tocar las notas.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/screen.svg" alt=""></span>
+                <span class="part-count">1</span> pantalla OLED
+              </dt>
+              <dd>Muestra el tiempo que queda y los puntos que llevas.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/buzzer.svg" alt=""></span>
+                <span class="part-count">1</span> zumbador (Buzzer)
+              </dt>
+              <dd>Toca la nota de la tecla si aciertas. Si fallas, suena un Do grave.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/bus.svg" alt=""></span>
+                <span class="part-count">1</span> bus GND de 6 agujeros
+              </dt>
+              <dd>Permite conectar los cuatro botones al mismo pin GND de la placa. Usa un agujero distinto para cada botón.</dd>
+            </div>
+          </dl>
+          <p>Une las salidas de la derecha de cada tira con las entradas de la izquierda de la siguiente. Deja libres las salidas de la última tira.</p>
+          <div tabindex="0" role="region" aria-labelledby="tabla-pines-grand-piano" class="table-wrapper">
+            <table class="concept-table">
+              <caption id="tabla-pines-grand-piano">Conexiones recomendadas para Grand Piano</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Componente</th>
+                  <th scope="col">Pin</th>
+                  <th scope="col">Destino</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="1">Bus GND</th>
+                  <td><code>Agujero 1</code></td>
+                  <td><span class="pin-badge pin-gnd">GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Sonido (Buzzer)</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 2</span></td>
+                </tr>
+                <tr>
+                  <td><code>VCC</code></td>
+                  <td><span class="pin-badge pin-5v">5V</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-gnd">GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="4">Marcador (OLED)</th>
+                  <td><code>SDA</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 3</span></td>
+                </tr>
+                <tr>
+                  <td><code>SCL</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 9</span></td>
+                </tr>
+                <tr>
+                  <td><code>VCC</code></td>
+                  <td><span class="pin-badge pin-3v">3V / 3V3</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-gnd">GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Fila 1 (arriba)</th>
+                  <td><code>DIN</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 4</span></td>
+                </tr>
+                <tr>
+                  <td><code>VCC</code></td>
+                  <td><span class="pin-badge pin-5v">5V</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-gnd">GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Fila 2 (centro)</th>
+                  <td><code>DIN</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 1 · DOUT</span></td>
+                </tr>
+                <tr>
+                  <td><code>VCC</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 1 · VCC</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 1 · GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Fila 3 (abajo)</th>
+                  <td><code>DIN</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 2 · DOUT</span></td>
+                </tr>
+                <tr>
+                  <td><code>VCC</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 2 · VCC</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-gpio">Fila 2 · GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Botón A</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 5</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 2</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Botón S</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 6</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 3</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Botón D</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 7</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 4</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Botón F</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 8</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 5</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Pulsa <strong>Cargar ejemplo</strong> para probar el juego o <strong>Nuevo</strong> para crear tu versión. Guárdala con <strong>Descargar</strong>.</p>
         </section>
 
         <section id="misiones-guiadas">
           <div class="section-header">
-            <h2 class="section-title">🛠️ 3. Misiones Paso a Paso</h2>
+            <h2 class="section-title">🛠️ 4. Misiones</h2>
             <p class="section-desc">Avanza misión por misión y haz cada comprobación antes de continuar.</p>
           </div>
 
@@ -253,7 +373,7 @@
               <li>Debajo de <code>Fila 3</code>, alinea los cuatro botones llamados <code>A</code>, <code>S</code>, <code>D</code> y <code>F</code>, asigna a cada uno su tecla del teclado y conéctalos a los pines <code>5</code>, <code>6</code>, <code>7</code> y <code>8</code> y al <code>Bus GND</code>.</li>
               <li>A la derecha, añade la pantalla <code>Marcador</code> y el buzzer <code>Sonido</code> y completa sus conexiones según la tabla.</li>
             </ol>
-            <p class="mission-check"><strong>Comprueba.</strong> Revisa que ningún componente tenga algún pin sin cablear: recuerda que si falta un solo pin (como <code>SCL</code> o <code>VCC</code>), ese módulo no responderá al ejecutar.</p>
+            <p class="mission-check"><strong>Comprueba.</strong> Sigue la tabla pin a pin. ¿Está cada cable en su sitio? Deja libres las salidas de la última tira.</p>
           </div>
 
           <div class="step-card">
@@ -273,13 +393,13 @@
           <div class="step-card">
             <div class="step-card-header">
               <span class="step-number">3</span>
-              <h3 class="step-title">Programa la tecla A y duplícala para S, D y F</h3>
+              <h3 class="step-title">Programa la tecla A y copia sus bloques para S, D y F</h3>
             </div>
             <ol class="step-explanation mission-steps">
               <li>Crea el evento <code>al pulsar A</code> y envuelve todo su interior en un <code>si tiempo &gt; 0</code> (consulta el <a href="#pista-estructura-tecla">esqueleto de decisión</a>).</li>
               <li>Dentro, pon un <code>si ... entonces / si no</code> que pregunte si está encendido el LED de <strong><code>Fila 3</code> en posición <code>1</code></strong>.</li>
-              <li>En la rama de <strong>acierto</strong>: suma <code>1</code> a <code>puntos</code>, actualiza la línea <code>2</code> de <code>Marcador</code>, haz bajar un paso la cascada (recuerda el orden del Reto 6: <code>Fila 3 ← Fila 2</code>, <code>Fila 2 ← Fila 1</code>, <code>Fila 1 ← azar 1..4</code>) y toca la nota <code>Do</code> durante <code>90</code> ms.</li>
-              <li>En la rama de <strong>fallo</strong> (<code>si no</code>): toca <code>Do grave</code> durante <code>200</code> ms y añade <code>esperar 800 ms</code>.</li>
+              <li><strong>Si aciertas</strong>, suma 1 a <code>puntos</code> y muestra el resultado en la línea 2. Baja las luces como en el reto 6. Empieza por la fila de abajo, sigue por la del centro y elige una luz al azar arriba. Toca <code>Do</code> durante 90 ms.</li>
+              <li><strong>Si fallas</strong> (<code>si no</code>): toca <code>Do grave</code> durante <code>200</code> ms y añade <code>esperar 800 ms</code>.</li>
               <li>Cuando <code>A</code> funcione sin fallos, duplica el grupo tres veces y adáptalo a <code>S</code> (pos <code>2</code>, nota <code>Re</code>), <code>D</code> (pos <code>3</code>, nota <code>Mi</code>) y <code>F</code> (pos <code>4</code>, nota <code>Fa</code>).</li>
             </ol>
             <p class="mission-check"><strong>Comprueba.</strong> Juega usando <code>A S D F</code>: acertar la luz de abajo suma puntos, toca su nota y baja las filas; equivocarse suena grave y no mueve la cascada.</p>
@@ -291,8 +411,8 @@
               <h3 class="step-title">Añade la cuenta atrás y el apagado final</h3>
             </div>
             <ol class="step-explanation mission-steps">
-              <li>Saca el evento <code>cada 1000 ms</code>. Igual que hiciste en el Reto 4, comprueba <code>si tiempo &gt; 0</code> y réstale <code>1</code> a <code>tiempo</code>.</li>
-              <li>A continuación, con un <code>si tiempo &gt; 0 ... si no</code>: mientras quede tiempo actualiza la línea <code>1</code> de <code>Marcador</code>; en el <code>si no</code> (cuando acaba de llegar a 0) escribe <code>¡Fin!</code> en la línea <code>1</code> y apaga las tres tiras con <code>apagar toda la tira</code> en <code>Fila 1</code>, <code>Fila 2</code> y <code>Fila 3</code>.</li>
+              <li>Arrastra el bloque <code>cada 1000 ms</code>. Igual que hiciste en el Reto 4, comprueba <code>si tiempo &gt; 0</code> y réstale <code>1</code> a <code>tiempo</code>.</li>
+              <li>Añade <code>si tiempo &gt; 0 ... si no</code>. Si queda tiempo, muéstralo en la línea 1. Si se ha acabado, escribe <code>¡Fin!</code> en esa línea. Usa <code>apagar toda la tira</code> una vez para cada fila.</li>
             </ol>
             <p class="mission-check"><strong>Comprueba.</strong> Juega una partida entera de 15 segundos: al terminar el tiempo desaparecen todas las luces, queda tu puntuación final en la línea 2 y pulsar teclas ya no hace nada.</p>
           </div>
@@ -300,8 +420,8 @@
 
         <section id="codigo-referencia">
           <div class="section-header">
-            <h2 class="section-title">🔍 4. Pistas Estructurales</h2>
-            <p class="section-desc">Estas dos pistas te recuerdan cómo anidar las decisiones sin darte el programa hecho.</p>
+            <h2 class="section-title">🔍 5. Pistas</h2>
+            <p class="section-desc">Antes de sumar un punto, comprueba dos cosas. ¿Queda tiempo? ¿Está encendida la luz de esa tecla?</p>
           </div>
 
           <div class="step-card" id="pista-estructura-tecla">
@@ -337,10 +457,10 @@
           </div>
 
           <div class="step-card">
-            <h3 class="step-title">Checklist rápida si algo falla al probar</h3>
+            <h3 class="step-title">Qué revisar si algo falla</h3>
             <ul class="step-explanation mission-steps">
-              <li><strong>¿Se pisan dos filas iguales al bajar?</strong> Revisa el orden del Reto 6: primero actualiza <code>Fila 3</code> leyendo <code>Fila 2</code>, luego <code>Fila 2</code> leyendo <code>Fila 1</code> y al final sortea <code>Fila 1</code>.</li>
-              <li><strong>¿Todas las teclas comprueban el mismo LED?</strong> Asegúrate de que al duplicar cambiaste tanto el botón del sombrero (<code>A</code>, <code>S</code>, <code>D</code>, <code>F</code>) como la posición comprobada en <code>Fila 3</code> (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) y su nota musical.</li>
+              <li><strong>¿Se enciende la misma columna en las dos filas de abajo?</strong> Revisa el orden del Reto 6: primero actualiza <code>Fila 3</code> leyendo <code>Fila 2</code>, luego <code>Fila 2</code> leyendo <code>Fila 1</code> y al final sortea <code>Fila 1</code>.</li>
+              <li><strong>¿Todas las teclas comprueban el mismo LED?</strong> Asegúrate de que al duplicar cambiaste tanto el botón del bloque (<code>A</code>, <code>S</code>, <code>D</code>, <code>F</code>) como la posición comprobada en <code>Fila 3</code> (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) y su nota musical.</li>
               <li><strong>¿Se borran los puntos cada segundo?</strong> Comprueba que el reloj escribe en la <code>línea 1</code> y los puntos en la <code>línea 2</code>.</li>
             </ul>
           </div>
@@ -348,7 +468,7 @@
 
         <section id="desafios-pro">
           <div class="section-header">
-            <h2 class="section-title">🚀 5. Desafíos Pro · Personaliza tu Grand Piano</h2>
+            <h2 class="section-title">🚀 6. Desafíos Pro</h2>
             <p class="section-desc">Cuando tu Grand Piano clásico funcione al 100%, añade tu toque propio:</p>
           </div>
 
@@ -370,7 +490,7 @@
 
         <section id="autoevaluacion">
           <div class="section-header">
-            <h2 class="section-title">📝 6. Test de Autocomprobación Final</h2>
+            <h2 class="section-title">📝 7. Test de comprensión</h2>
           </div>
 
           <div class="quiz-container">
@@ -384,9 +504,9 @@
             </div>
 
             <div class="quiz-question">
-              <h3 class="quiz-question-title">2. ¿Qué efecto produce poner «esperar 800 ms» en la rama «si no» de un botón cuando el jugador falla?</h3>
+              <h3 class="quiz-question-title">2. ¿Qué efecto produce poner «esperar 800 ms» en «si no» de un botón cuando el jugador falla?</h3>
               <div class="quiz-options">
-                <button type="button" class="quiz-option" data-correct="true" data-explanation="Mientras ese evento sigue esperando, la cuenta atrás continúa corriendo y penaliza aporrear teclas al azar.">Penaliza el fallo haciendo perder casi un segundo antes de que ese evento termine, mientras el reloj sigue descontando</button>
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="Con cada fallo pierdes casi un segundo de juego.">Hay que esperar casi un segundo y el reloj sigue contando</button>
                 <button type="button" class="quiz-option" data-correct="false" data-explanation="El reloj corre en su propio evento independiente «cada 1000 ms» y no se congela.">Detiene el reloj de toda la partida durante 800 ms</button>
               </div>
               <div class="quiz-feedback" role="status"></div>
@@ -440,5 +560,6 @@
   </footer>
 
   <script src="../../../js/main.js"></script>
+  <script src="../../../js/circuit-demo.js"></script>
 </body>
 </html>

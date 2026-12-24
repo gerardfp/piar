@@ -42,12 +42,13 @@
       <aside class="tutorial-sidebar">
         <h2 class="sidebar-title">En este reto</h2>
         <ul class="toc-list">
-          <li><a href="#el-reto" class="toc-link">1. El Reto</a></li>
-          <li><a href="#conceptos-clave" class="toc-link">2. Pines y Conceptos</a></li>
-          <li><a href="#misiones-guiadas" class="toc-link">3. Misiones Paso a Paso</a></li>
-          <li><a href="#codigo-referencia" class="toc-link">4. Pistas de Bloques</a></li>
-          <li><a href="#desafios-pro" class="toc-link">5. Desafíos Pro</a></li>
-          <li><a href="#autoevaluacion" class="toc-link">6. Test de Comprensión</a></li>
+          <li><a href="#el-reto" class="toc-link">1. El reto</a></li>
+          <li><a href="#conceptos-clave" class="toc-link">2. Conceptos clave</a></li>
+          <li><a href="#circuito-electronico" class="toc-link">3. Circuito electrónico</a></li>
+          <li><a href="#misiones-guiadas" class="toc-link">4. Misiones</a></li>
+          <li><a href="#codigo-referencia" class="toc-link">5. Pistas</a></li>
+          <li><a href="#desafios-pro" class="toc-link">6. Desafíos Pro</a></li>
+          <li><a href="#autoevaluacion" class="toc-link">7. Test de comprensión</a></li>
         </ul>
         <div class="circuit-sidebar-cta">
           <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener" class="btn btn-scratch">🔌 Abrir Circuit Lab ↗</a>
@@ -62,36 +63,24 @@
           </div>
           <h1 class="tutorial-title">Reto 5: Caza la Luz en la Tira LED</h1>
           <p class="tutorial-lead">
-            Si quisiéramos conectar 12 LEDs normales necesitaríamos 12 pines distintos en la placa. Las <strong>tiras LED direccionables</strong> resuelven este problema: por un único cable de datos (<code>DIN</code>) podemos elegir qué posición exacta se ilumina y de qué color.
+            Una <strong>tira LED</strong> tiene varias luces. Con un solo cable de datos puedes elegir qué luz se enciende y de qué color.
           </p>
         </header>
 
         <section id="el-reto">
           <div class="section-header">
-            <h2 class="section-title">🎯 1. Objetivo del Reto</h2>
-            <p class="section-desc">Encender al azar uno de los 4 LEDs de una tira y usar los 4 botones (<code>A</code>, <code>S</code>, <code>D</code>, <code>F</code>) para «cazar» la posición iluminada: si aciertas salta a otra posición; si te equivocas da un aviso rojo.</p>
+            <h2 class="section-title">🎯 1. El reto</h2>
+            <p class="section-desc">Pulsa la tecla que está debajo de la luz encendida. Si aciertas, el programa vuelve a elegir una luz al azar. Si fallas, espera 400 ms y vuelve a intentarlo.</p>
           </div>
 
-          <div class="lab-launch-card">
-            <div class="lab-launch-info">
-              <p class="lab-launch-title">Piezas que vas a utilizar en el simulador</p>
-              <p class="lab-launch-desc">Alinea los cuatro botones debajo de la tira LED: así cada tecla corresponde visualmente a las posiciones 1, 2, 3 y 4.</p>
-              <ul class="component-pills" role="list">
-                <li class="component-pill">🌈 1 Tira LED (4 LEDs)</li>
-                <li class="component-pill">🔘 4 Botones (A, S, D, F)</li>
-                <li class="component-pill">➖ 1 Bus GND (6 pines)</li>
-              </ul>
-            </div>
-            <div class="lab-launch-actions">
-              <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener" class="btn btn-primary">🔌 Abrir Simulador ↗</a>
-            </div>
-          </div>
+          <div class="circuit-demo" data-demo="tira"></div>
+
         </section>
 
         <section id="conceptos-clave">
           <div class="section-header">
-            <h2 class="section-title">🧠 2. Pines y Conceptos Clave</h2>
-            <p class="section-desc">Fíjate bien en los dos extremos de la tira LED antes de tirar ningún cable.</p>
+            <h2 class="section-title">🧠 2. Conceptos clave</h2>
+            <p class="section-desc">Fíjate bien en los dos extremos de la tira LED antes de conectar los cables.</p>
           </div>
 
           <div class="step-card">
@@ -100,39 +89,8 @@
               <h3 class="step-title">Entrada izquierda (DIN) frente a salida derecha (DOUT)</h3>
             </div>
             <p class="step-explanation">
-              La tira LED tiene tres pines a la <strong>izquierda</strong> y tres a la <strong>derecha</strong>. La corriente y los datos entran siempre por la <strong>izquierda</strong>: <code>DIN</code> (<em>Data In</em>) va a un <code>GPIO</code>, <code>VCC</code> va a <code>5V</code> y <code>GND</code> va a tierra. Los pines de la derecha (<code>DOUT</code>, <code>VCC</code>, <code>GND</code>) sirven para empalmar otra tira detrás y en este reto quedan libres.
+              Usa los tres pines de la izquierda. Por <code>DIN</code> llegan las instrucciones de la placa. Conecta <code>VCC</code> a <code>5V</code> y <code>GND</code> a tierra. Deja libres los pines de la derecha. En el siguiente reto los usarás para conectar otra tira.
             </p>
-            <figure class="concept-figure">
-              <div tabindex="0" role="region" aria-labelledby="tabla-pines-tira" class="table-wrapper">
-                <table class="concept-table">
-                  <caption id="tabla-pines-tira">Conexiones de la tira LED y sus 4 botones</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Componente</th>
-                      <th scope="col">Pines a conectar</th>
-                      <th scope="col">Destino</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Bus GND (1 carril, 6 pines)</th>
-                      <td>Agujero 1</td>
-                      <td><span class="pin-badge pin-gnd">GND</span> de la placa</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Fila (Tira LED · lado izquierdo)</th>
-                      <td><code>DIN</code> · <code>VCC</code> · <code>GND</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 4</span> · <span class="pin-badge pin-5v">5V</span> · <span class="pin-badge pin-bus">Bus GND (agujero 2)</span></td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Botones A, S, D, F</th>
-                      <td><code>SIG</code> · <code>GND</code></td>
-                      <td><span class="pin-badge pin-gpio">GPIO 5, 6, 7, 8</span> · <span class="pin-badge pin-bus">Bus GND (agujeros 3 a 6)</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </figure>
           </div>
 
           <div class="step-card">
@@ -141,7 +99,7 @@
               <h3 class="step-title">Posiciones 1 a 4 y «encender un solo LED»</h3>
             </div>
             <p class="step-explanation">
-              De izquierda a derecha, los cuatro cuadrados de la tira ocupan las posiciones <code>1</code>, <code>2</code>, <code>3</code> y <code>4</code> (con el ajuste recomendado de numeración en <code>1</code>). El bloque <code>encender un solo LED en ... pos ...</code> hace dos trabajos a la vez: apaga toda la tira y enciende únicamente la posición elegida.
+              Cuenta las luces de izquierda a derecha, del 1 al 4. El bloque <code>encender un solo LED en ... pos ...</code> apaga las demás luces. Por ejemplo, si eliges la posición 2, solo brillará la segunda luz.
             </p>
             <figure class="concept-figure">
               <figcaption>Correspondencia entre posiciones de la tira y teclas</figcaption>
@@ -155,9 +113,125 @@
           </div>
         </section>
 
+        <section id="circuito-electronico">
+          <div class="section-header">
+            <h2 class="section-title">🔌 3. Circuito electrónico</h2>
+          </div>
+          <h3 class="step-title">¿Qué piezas necesitas y para qué sirven?</h3>
+          <dl class="circuit-parts">
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/esp32.svg" alt=""> o <img src="../../../assets/img/circuit-lab/rp2040.svg" alt=""></span>
+                <span class="part-count">1</span> placa
+              </dt>
+              <dd>Elige la ESP32-C3 o la RP2040-Zero. La placa ejecuta tu programa y controla las piezas.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/strip.svg" alt=""></span>
+                <span class="part-count">1</span> tira de 4 luces LED
+              </dt>
+              <dd>Se ilumina una sola luz para indicar qué botón debes pulsar.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/button.svg" alt=""></span>
+                <span class="part-count">4</span> botones
+              </dt>
+              <dd>Coloca uno debajo de cada luz. De izquierda a derecha, usa las teclas A, S, D y F.</dd>
+            </div>
+            <div class="circuit-part">
+              <dt>
+                <span class="part-image" aria-hidden="true"><img src="../../../assets/img/circuit-lab/bus.svg" alt=""></span>
+                <span class="part-count">1</span> bus GND de 6 agujeros
+              </dt>
+              <dd>Permite conectar los cuatro botones y la tira al mismo pin GND de la placa.</dd>
+            </div>
+          </dl>
+          <p>Conecta los cables al lado izquierdo de la tira. Deja libre la salida DOUT.</p>
+          <div tabindex="0" role="region" aria-labelledby="tabla-pines-tira" class="table-wrapper">
+            <table class="concept-table">
+              <caption id="tabla-pines-tira">Conexiones de la tira LED y sus 4 botones</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Componente</th>
+                  <th scope="col">Pin</th>
+                  <th scope="col">Destino</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="1">Bus GND</th>
+                  <td><code>Agujero 1</code></td>
+                  <td><span class="pin-badge pin-gnd">GND</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Fila</th>
+                  <td><code>DIN</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 4</span></td>
+                </tr>
+                <tr>
+                  <td><code>VCC</code></td>
+                  <td><span class="pin-badge pin-5v">5V</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 2</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Botón A</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 5</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 3</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Botón S</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 6</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 4</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Botón D</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 7</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 5</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="2">Botón F</th>
+                  <td><code>SIG</code></td>
+                  <td><span class="pin-badge pin-gpio">GPIO 8</span></td>
+                </tr>
+                <tr>
+                  <td><code>GND</code></td>
+                  <td><span class="pin-badge pin-bus">Bus GND · agujero 6</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         <section id="misiones-guiadas">
           <div class="section-header">
-            <h2 class="section-title">🛠️ 3. Misiones Paso a Paso</h2>
+            <h2 class="section-title">🛠️ 4. Misiones</h2>
             <p class="section-desc">Asegúrate de conectar los cables en el borde izquierdo de la tira LED.</p>
           </div>
 
@@ -183,7 +257,7 @@
               <li>Añade los cuatro botones <code>A</code>, <code>S</code>, <code>D</code> y <code>F</code> con sus teclas físicas y conéctalos usando el <code>Bus GND</code>.</li>
               <li>En <code>al pulsar A</code>, añade un bloque <code>si ... entonces / si no</code> de <strong>Lógica</strong>.</li>
               <li>Como condición, encaja el bloque hexagonal <a href="#pista-comprobar-pos">¿LED encendido en Fila pos 1?</a> de <strong>Tira LED</strong>.</li>
-              <li>En la rama de acierto (<code>entonces</code>), vuelve a llamar a <code>encender un solo LED en Fila pos (azar entre 1 y 4)</code> para que la luz salte a otro sitio. En <code>si no</code>, espera <code>400</code> ms como pequeña pausa de fallo.</li>
+              <li>En <code>entonces</code>, coloca otra vez <code>encender un solo LED en Fila pos (azar entre 1 y 4)</code>. Así eliges una luz al azar tras cada acierto. En <code>si no</code>, coloca <code>esperar 400 ms</code>.</li>
             </ol>
             <p class="mission-check"><strong>Comprueba.</strong> Ejecuta hasta que brille el primer LED de la izquierda y pulsa <code>A</code>: debe cambiar a otra posición.</p>
           </div>
@@ -194,7 +268,7 @@
               <h3 class="step-title">Completa las teclas S, D y F</h3>
             </div>
             <ol class="step-explanation mission-steps">
-              <li>Duplica el bloque completo de <code>al pulsar A</code> tres veces (clic derecho sobre el sombrero → <strong>Duplicar</strong>).</li>
+              <li>Duplica el bloque completo de <code>al pulsar A</code> tres veces (clic derecho sobre el bloque → <strong>Duplicar</strong>).</li>
               <li>Adapta cada copia a su botón y a su columna: <code>S</code> comprueba <code>pos 2</code>, <code>D</code> comprueba <code>pos 3</code> y <code>F</code> comprueba <code>pos 4</code>.</li>
             </ol>
             <p class="mission-check"><strong>Comprueba.</strong> Juega cazando luces con <code>A S D F</code>: solo la tecla situada bajo el LED encendido hace saltar la diana.</p>
@@ -203,7 +277,7 @@
 
         <section id="codigo-referencia">
           <div class="section-header">
-            <h2 class="section-title">🔍 4. Pistas de Bloques</h2>
+            <h2 class="section-title">🔍 5. Pistas</h2>
             <p class="section-desc">Así se combinan Matemáticas, Tira LED y Lógica.</p>
           </div>
 
@@ -251,25 +325,25 @@
 
         <section id="desafios-pro">
           <div class="section-header">
-            <h2 class="section-title">🚀 5. Desafíos Pro</h2>
-            <p class="section-desc">Dale retroalimentación sonora o visual:</p>
+            <h2 class="section-title">🚀 6. Desafíos Pro</h2>
+            <p class="section-desc">Añade sonidos o colores para saber si has acertado.</p>
           </div>
 
           <div class="cards-grid reto-desafios">
             <div class="card">
               <h3 class="card-title">Añade sonido al cazar la luz</h3>
-              <p class="card-text">Conecta un Buzzer y haz que suene la nota de esa columna al acertar y <code>Do grave</code> en la rama <code>si no</code>.</p>
+              <p class="card-text">Conecta un Buzzer y haz que suene la nota de esa columna al acertar y <code>Do grave</code> en <code>si no</code>.</p>
             </div>
             <div class="card">
               <h3 class="card-title">Arcoíris por columna</h3>
-              <p class="card-text">Usa condicionales o distintos colores según la tecla pulsada antes de sortear el siguiente LED.</p>
+              <p class="card-text">Elige un color para cada tecla. Por ejemplo, si aciertas con A, haz que la siguiente luz sea azul.</p>
             </div>
           </div>
         </section>
 
         <section id="autoevaluacion">
           <div class="section-header">
-            <h2 class="section-title">📝 6. Test de Autocomprobación</h2>
+            <h2 class="section-title">📝 7. Test de comprensión</h2>
           </div>
 
           <div class="quiz-container">
@@ -286,7 +360,7 @@
               <h3 class="quiz-question-title">2. ¿Qué ventaja tiene «encender un solo LED en pos X» frente a «encender LED en pos X»?</h3>
               <div class="quiz-options">
                 <button type="button" class="quiz-option" data-correct="false" data-explanation="Ambos bloques permiten elegir cualquier color.">Que brilla con el doble de potencia</button>
-                <button type="button" class="quiz-option" data-correct="true" data-explanation="Así no quedan encendidos los LEDs de rondas anteriores cuando la luz cambia de sitio.">Que apaga automáticamente el resto de la tira y deja iluminada únicamente la nueva posición</button>
+                <button type="button" class="quiz-option" data-correct="true" data-explanation="Así no quedan encendidos los LEDs de rondas anteriores cuando la luz cambia de sitio.">Que solo deja encendida la luz que eliges</button>
               </div>
               <div class="quiz-feedback" role="status"></div>
             </div>
@@ -330,5 +404,6 @@
   </footer>
 
   <script src="../../../js/main.js"></script>
+  <script src="../../../js/circuit-demo.js"></script>
 </body>
 </html>

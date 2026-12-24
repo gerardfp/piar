@@ -41,7 +41,7 @@
         <div class="hero-tag">Bloque II · Robótica · Tema 1</div>
         <h1 class="hero-title">Electrónica y Programación en Circuit Lab</h1>
         <p class="hero-subtitle">
-          Aprende a cablear componentes reales sobre placas <strong>ESP32-C3</strong> y <strong>RP2040-Zero</strong> sin quemar nada. Cada reto añade un único componente o idea nueva hasta que domines todo lo necesario para programar <strong>Grand Piano</strong>.
+          En Circuit Lab puedes conectar cables y probar tus programas en una placa virtual, como la <strong>ESP32-C3</strong> o la <strong>RP2040-Zero</strong>. Empieza con una luz y termina creando tu propio juego musical, <strong>Grand Piano</strong>.
         </p>
         <div class="hero-actions">
           <a href="reto-1-led.html" class="btn btn-primary">
@@ -61,7 +61,13 @@
     <div class="callout callout-info">
       <span class="callout-icon" aria-hidden="true">💡</span>
       <div class="callout-content">
-        <p><strong>Cómo trabajar en Circuit Lab:</strong> abre el <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener">simulador en otra pestaña</a>. Usa <code>Nuevo</code> para empezar un reto desde cero y <code>Descargar</code> / <code>Cargar</code> para guardar tus avances en un archivo. Con la simulación detenida (<code>■ Detener</code>), haz clic en un pin y luego en otro para tirar un cable, y pulsa <code>▶ Ejecutar</code> para probar tus bloques.</p>
+        <p><strong>Primeros pasos en Circuit Lab</strong></p>
+        <ol>
+          <li>Abre el <a href="https://gerardfp.github.io/lab/" target="_blank" rel="noopener">simulador en otra pestaña</a> y pulsa <code>Nuevo</code>.</li>
+          <li>Con la simulación parada, haz clic en dos puntos de conexión (pines) para unirlos con un cable.</li>
+          <li>Pulsa <code>▶ Ejecutar</code> para probar tu programa. Pulsa <code>■ Detener</code> antes de cambiar los cables.</li>
+          <li>Usa <code>Descargar</code> para guardar tu trabajo y <code>Cargar</code> para abrirlo otro día.</li>
+        </ol>
       </div>
     </div>
 
@@ -125,7 +131,7 @@
           <div class="card-icon robotics" aria-hidden="true">💡</div>
           <h3 class="card-title">Reto 1: Faro Intermitente</h3>
           <p class="card-text">
-            Conecta tu primer LED a la placa, cierra el circuito con tierra y prográmalo para que parpadee solo y se alterne con un segundo LED de otro color.
+            Conecta una luz pequeña (LED) y haz que parpadee. Después, añade otra de distinto color para que se enciendan por turnos.
           </p>
           <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
             <li class="component-pill">LED</li>
@@ -142,7 +148,7 @@
           <div class="card-icon robotics" aria-hidden="true">🔘</div>
           <h3 class="card-title">Reto 2: Pulsador e Interruptor</h3>
           <p class="card-text">
-            Añade un botón asociado a una tecla de tu teclado, comparte tierra ordenadamente con un Bus eléctrico y controla un LED al pulsar, soltar o alternar.
+            Usa la tecla A para encender y apagar una luz. Prueba dos formas de controlar la luz con el mismo botón.
           </p>
           <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
             <li class="component-pill">Botón</li>
@@ -160,7 +166,7 @@
           <div class="card-icon robotics" aria-hidden="true">🔊</div>
           <h3 class="card-title">Reto 3: Mini Teclado Musical</h3>
           <p class="card-text">
-            Alimenta un buzzer con <code>5V</code> y conecta cuatro botones en las teclas <code>A</code>, <code>S</code>, <code>D</code> y <code>F</code> para tocar las notas Do, Re, Mi y Fa.
+            Conecta cuatro botones a un zumbador (Buzzer). Toca las notas Do, Re, Mi y Fa con las teclas A, S, D y F.
           </p>
           <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
             <li class="component-pill">Buzzer</li>
@@ -178,7 +184,7 @@
           <div class="card-icon robotics" aria-hidden="true">📟</div>
           <h3 class="card-title">Reto 4: Marcador Contrarreloj</h3>
           <p class="card-text">
-            Conecta una pantalla OLED por I²C (<code>SDA</code> y <code>SCL</code>) y programa un contador de pulsaciones con cuenta atrás usando variables y el reloj de 1000 ms.
+            ¿Cuántas veces puedes pulsar un botón en 10 segundos? Programa una pantalla que muestre el tiempo y tus puntos.
           </p>
           <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
             <li class="component-pill">Pantalla OLED</li>
@@ -196,7 +202,7 @@
           <div class="card-icon robotics" aria-hidden="true">🌈</div>
           <h3 class="card-title">Reto 5: Caza la Luz en la Tira LED</h3>
           <p class="card-text">
-            Ilumina un LED al azar entre las posiciones 1 y 4 de una tira LED y usa los cuatro botones para comprobar si has acertado qué posición brilla.
+            Se enciende una de las cuatro luces de la tira. Pulsa el botón que está justo debajo.
           </p>
           <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
             <li class="component-pill">1 Tira LED</li>
@@ -214,7 +220,7 @@
           <div class="card-icon robotics" aria-hidden="true">⛓️</div>
           <h3 class="card-title">Reto 6: Cascada de 3 Tiras LED</h3>
           <p class="card-text">
-            Encadena tres tiras LED en serie (<code>DOUT → DIN</code>) usando un único pin de datos de la placa y haz que las luces bajen escalón a escalón sin perderse.
+            Conecta tres tiras de luces, una debajo de otra. Haz que las luces bajen una fila cada vez que pulses la barra espaciadora.
           </p>
           <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
             <li class="component-pill">3 Tiras LED en serie</li>
@@ -229,9 +235,9 @@
         <div class="card" style="border: 2px solid #0284c7; grid-column: 1 / -1;">
           <span class="card-badge-top badge-prog">Reto Final</span>
           <div class="card-icon prog" aria-hidden="true">🎹</div>
-          <h3 class="card-title">Reto 7: Grand Piano (Proyecto Integrador)</h3>
+          <h3 class="card-title">Reto 7: Grand Piano</h3>
           <p class="card-text">
-            Une todo lo que ya sabes: las 3 tiras LED en cascada, las 4 teclas <code>A S D F</code>, las notas del buzzer y el marcador contrarreloj en la pantalla OLED para programar por ti mismo el juego arcade <strong>Grand Piano</strong>.
+            Crea tu propio <strong>Grand Piano</strong>. Sigue las luces y toca las notas con las teclas A, S, D y F. ¿Cuántos puntos conseguirás en 15 segundos?
           </p>
           <ul class="component-pills component-pills-light" role="list" style="margin-bottom: 1.1rem;">
             <li class="component-pill">3 Tiras LED</li>
